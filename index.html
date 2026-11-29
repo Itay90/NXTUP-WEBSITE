@@ -448,7 +448,7 @@
         <a class="nx-navlink" href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
         <a class="nx-navlink" href="#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">NEXT EVENT</a>
         <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
-        <a class="nx-navlink" href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">MOMENTS</a>
+        <a class="nx-navlink" href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
         <a class="nx-nav-cta" href="#event" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">REGISTER</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
       </nav>
@@ -458,7 +458,7 @@
         <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
         <a href="#event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
         <a href="startups.html" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
-        <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Moments <span>→</span></a>
+        <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
         <a href="#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
       </nav>
     </sc-if>
@@ -585,24 +585,25 @@
     </div>
   </section>
 
-  <section id="moments" data-screen-label="Moments" style="border-top: 1px solid rgba(245,240,232,0.1);">
+  <section id="moments" data-screen-label="Events and content" style="border-top: 1px solid rgba(245,240,232,0.1);">
     <div style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 8vw, 104px) clamp(20px, 4vw, 48px);">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 44px);">
         <div style="display: flex; flex-direction: column; gap: 14px;">
-          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">MOMENTS</span>
-          <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">From the <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">room.</span></h2>
+          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">EVENTS &amp; CONTENT</span>
+          <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">See it for <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">yourself.</span></h2>
+          <p style="margin: 0; max-width: 520px; font-family: 'Instrument Serif', serif; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; color: rgba(245,240,232,0.8); text-wrap: pretty;">A look at our nights and the content we create: founder talks, pitches and the moments in between.</p>
         </div>
-        <a class="nx-moments-cta" href="gallery.html" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #0A0B0C; background: #9BE8B4; padding: 18px 28px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">See all photos &amp; videos <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
+        <a class="nx-moments-cta" href="gallery.html" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #0A0B0C; background: #9BE8B4; padding: 18px 28px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">See videos &amp; photos <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
       </div>
       <div class="nx-mstrip" style="display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 190px 190px; gap: 14px;">
         <a class="nx-ms-video" href="gallery.html#videos" style="grid-row: span 2; position: relative; border-radius: 24px; overflow: hidden; border: 1px solid rgba(245,240,232,0.12); color: #F5F0E8; display: block;" style-hover="border-color: #9BE8B4; color: #F5F0E8;">
-          <img src="assets/gallery/pitch-from-the-audience.jpg" alt="A founder pitching on stage, seen from the audience" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block;">
+          <img src="https://i.ytimg.com/vi/l_Gd74_5wnY/maxresdefault.jpg" alt="NXTUP Talks: Dr. Rebekka Hofmann, myHLTH" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;">
           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,11,12,0) 40%, rgba(10,11,12,0.88) 100%);"></div>
           <div class="nx-ms-cap" style="position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 16px;">
             <span class="nx-ms-play" style="width: 60px; height: 60px; flex-shrink: 0; border-radius: 50%; background: #9BE8B4; color: #0A0B0C; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; padding-left: 4px; box-sizing: border-box;">▶</span>
             <span style="display: flex; flex-direction: column; gap: 6px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">VIDEOS · {{ videoCount }}</span>
-              <span style="font-weight: 900; font-size: clamp(22px, 2.4vw, 32px); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;">Watch the night</span>
+              <span style="font-weight: 900; font-size: clamp(22px, 2.4vw, 32px); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;">Watch the talks</span>
             </span>
           </div>
         </a>
@@ -693,7 +694,7 @@
             <a href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
             <a href="#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
             <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
-            <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Moments</a>
+            <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">FOLLOW</span>

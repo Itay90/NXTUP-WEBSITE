@@ -390,19 +390,30 @@
     .nx-fc-line, .nx-fc-more { display: none !important; }
   }
   /* Gallery */
+  .nx-vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) 20px; }
+  .nx-vgrid > .nx-vcard:first-child { grid-column: 1 / -1; }
+  .nx-vcard { display: flex; flex-direction: column; gap: 16px; }
+  .nx-vframe { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #141618; border: 1px solid rgba(245,240,232,0.14); }
+  .nx-vgrid > .nx-vcard:first-child .nx-vframe { border-radius: 28px; }
+  .nx-vmeta { display: flex; flex-direction: column; gap: 10px; }
+  .nx-vtitle { font-weight: 900; font-size: clamp(20px, 1.8vw, 24px); line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .nx-vgrid > .nx-vcard:first-child .nx-vtitle { font-size: clamp(28px, 3.4vw, 48px); line-height: 0.92; }
+  .nx-play .nx-play-btn { transition: transform 0.25s ease; }
+  .nx-play:hover .nx-play-btn { transform: translate(-50%, -50%) scale(1.08) !important; }
+  @media (max-width: 900px) { .nx-vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .nx-lb-btn { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(245,240,232,0.5); background: rgba(10,11,12,0.6); color: #F5F0E8; font-size: 20px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
   .nx-lb-btn:hover { border-color: #9BE8B4; color: #9BE8B4; }
   @media (max-width: 720px) {
-    .nx-videos { grid-template-columns: 1fr !important; gap: 14px !important; }
-    .nx-videos > div { border-radius: 16px !important; }
+    .nx-vgrid { grid-template-columns: 1fr !important; }
+    .nx-vframe { border-radius: 16px !important; }
     .nx-masonry { columns: 2 !important; column-gap: 10px !important; }
     .nx-masonry > button { margin-bottom: 10px !important; border-radius: 14px !important; }
     .nx-lb-nav { top: auto !important; bottom: 18px !important; transform: none !important; }
     .nx-lb-cap { bottom: 84px !important; }
   }
 </style>
-<title>Moments — NXTUP Network</title>
-<meta name="description" content="Photos and videos from NXTUP founder and investor nights in Zurich.">
+<title>Events &amp; Content — NXTUP Network</title>
+<meta name="description" content="A look at NXTUP: founder talks, pitches and photos from our nights in Zurich.">
 </helmet>
 
 <div style="background: #0A0B0C; color: #F5F0E8; font-family: Archivo, system-ui, sans-serif; min-height: 100vh;">
@@ -417,7 +428,7 @@
         <a class="nx-navlink" href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
         <a class="nx-navlink" href="index.html#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">NEXT EVENT</a>
         <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
-        <a class="nx-navlink" href="gallery.html" aria-current="page" style="color: #9BE8B4;">MOMENTS</a>
+        <a class="nx-navlink" href="gallery.html" aria-current="page" style="color: #9BE8B4;">CONTENT</a>
         <a class="nx-nav-cta" href="index.html#event" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">REGISTER</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
       </nav>
@@ -427,7 +438,7 @@
         <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
         <a href="index.html#event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
         <a href="startups.html" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
-        <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Moments <span>→</span></a>
+        <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
         <a href="index.html#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
       </nav>
     </sc-if>
@@ -438,12 +449,12 @@
     <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,11,12,0.97) 0%, rgba(10,11,12,0.9) 50%, rgba(10,11,12,0.65) 100%);"></div>
     <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(155,232,180,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(155,232,180,0.07) 1px, transparent 1px); background-size: 64px 64px;"></div>
     <div class="nx-hero-inner" style="position: relative; max-width: 1360px; margin: 0 auto; padding: clamp(64px, 9vw, 128px) clamp(20px, 4vw, 48px) clamp(48px, 7vw, 88px); display: flex; flex-direction: column; gap: clamp(24px, 3.5vw, 40px);">
-      <span class="nx-badge" style="display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4; border: 1px solid rgba(155,232,180,0.5); padding: 10px 16px; border-radius: 999px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9BE8B4; display: inline-block;"></span><span>{{ photoCount }} PHOTOS · {{ videoCount }} VIDEOS</span></span>
+      <span class="nx-badge" style="display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4; border: 1px solid rgba(155,232,180,0.5); padding: 10px 16px; border-radius: 999px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #9BE8B4; display: inline-block;"></span><span>{{ videoCount }} VIDEOS · {{ photoCount }} PHOTOS</span></span>
       <h1 style="margin: 0; display: flex; flex-direction: column; font-weight: 900; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.055em;">
-        <span style="font-size: clamp(56px, 11vw, 168px);">From the</span>
-        <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; font-size: clamp(64px, 13vw, 196px); color: #9BE8B4;">room.</span>
+        <span style="font-size: clamp(56px, 11vw, 168px);">Events &amp;</span>
+        <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; font-size: clamp(64px, 13vw, 196px); color: #9BE8B4;">content.</span>
       </h1>
-      <p class="nx-hero-copy" style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; text-wrap: pretty;">Pitches, conversations and everything in between. Photos and videos from NXTUP nights in Zurich.</p>
+      <p class="nx-hero-copy" style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; text-wrap: pretty;">Come see a little of what we do: the talks we film, the founders we put on stage, and the nights that bring it all together.</p>
       <nav class="nx-jump" aria-label="Gallery" style="display: flex; flex-wrap: wrap; gap: 10px;">
         <a href="#videos" style="display: inline-flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; color: #F5F0E8; border: 1.5px solid rgba(245,240,232,0.5); padding: 14px 20px; border-radius: 999px;" style-hover="border-color: #9BE8B4; color: #9BE8B4;">VIDEOS <span>↓</span></a>
         <a href="#photos" style="display: inline-flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; color: #F5F0E8; border: 1.5px solid rgba(245,240,232,0.5); padding: 14px 20px; border-radius: 999px;" style-hover="border-color: #9BE8B4; color: #9BE8B4;">PHOTOS <span>↓</span></a>
@@ -455,12 +466,30 @@
     <div style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px);">
       <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(28px, 4vw, 44px);">
         <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">VIDEOS</span>
-        <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">Watch <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">the night.</span></h2>
+        <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">Talks &amp; <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">stories.</span></h2>
       </div>
-      <div class="nx-videos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px;">
+      <div class="nx-vgrid">
         <sc-for list="{{ videos }}" as="v">
-          <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #141618; border: 1px solid rgba(245,240,232,0.14);">
-            <iframe src="{{ v.embed }}" title="{{ v.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" sc-camel-allow-full-screen="true" sc-camel-referrer-policy="strict-origin-when-cross-origin" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;"></iframe>
+          <div class="nx-vcard">
+            <div class="nx-vframe">
+              <sc-if value="{{ v.playing }}">
+                <iframe src="{{ v.embed }}" title="{{ v.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" sc-camel-allow-full-screen="true" sc-camel-referrer-policy="strict-origin-when-cross-origin" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;"></iframe>
+              </sc-if>
+              <sc-if value="{{ v.idle }}">
+                <button type="button" class="nx-play" aria-label="Play: {{ v.title }}" sc-camel-on-click="{{ v.play }}" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #141618; cursor: pointer; display: block;">
+                  <img src="{{ v.thumb }}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+                  <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,11,12,0) 45%, rgba(10,11,12,0.55) 100%);"></span>
+                  <span class="nx-play-btn" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(56px, 6vw, 88px); height: clamp(56px, 6vw, 88px); border-radius: 50%; background: #9BE8B4; color: #0A0B0C; display: inline-flex; align-items: center; justify-content: center; font-size: clamp(20px, 2vw, 28px); padding-left: 5px; box-sizing: border-box;">▶</span>
+                </button>
+              </sc-if>
+            </div>
+            <div class="nx-vmeta">
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; color: #9BE8B4;">{{ v.kicker }}</span>
+              <span class="nx-vtitle">{{ v.title }}</span>
+              <sc-if value="{{ v.startup }}">
+                <a href="startup.html?s={{ v.startup }}" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: rgba(245,240,232,0.75);" style-hover="color: #9BE8B4;">VIEW STARTUP →</a>
+              </sc-if>
+            </div>
           </div>
         </sc-for>
       </div>
@@ -525,7 +554,7 @@
             <a href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
             <a href="index.html#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
             <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
-            <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Moments</a>
+            <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">FOLLOW</span>
@@ -545,7 +574,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  state = { menuOpen: false, lb: -1 };
+  state = { menuOpen: false, lb: -1, playing: -1 };
   photos() { return ((window.NXTUP_GALLERY || {}).photos || []); }
   setLb(i) {
     const n = this.photos().length;
@@ -570,7 +599,8 @@ class Component extends DCLogic {
   }
   renderVals() {
     const g = window.NXTUP_GALLERY || {};
-    // YouTube link -> embed URL (keeps a &t=…s start time if the link has one)
+    // YouTube link -> embed URL (keeps a &t=…s start time if the link has one).
+    // Videos load only when clicked, so the page stays fast.
     const embed = (u) => {
       const s = String(u || '');
       const m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
@@ -578,7 +608,15 @@ class Component extends DCLogic {
       const t = s.match(/[?&](?:t|start)=(\d+)/);
       return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&modestbranding=1' + (t ? '&start=' + t[1] : '');
     };
-    const videos = (g.videos || []).map(v => ({ ...v, embed: embed(v.url) })).filter(v => v.embed);
+    const ytId = (u) => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/) || [])[1] || '';
+    const videos = (g.videos || []).filter(v => ytId(v.url)).map((v, i) => ({
+      ...v,
+      thumb: 'https://i.ytimg.com/vi/' + ytId(v.url) + '/maxresdefault.jpg',
+      embed: embed(v.url) + '&autoplay=1',
+      playing: this.state.playing === i,
+      idle: this.state.playing !== i,
+      play: () => this.setState({ playing: i })
+    }));
     const photos = this.photos().map((p, i) => ({ ...p, open: () => this.setLb(i) }));
     const lb = this.state.lb;
     const stop = (e) => e.stopPropagation();

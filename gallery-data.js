@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  NXTUP gallery — the ONE place to edit photos and videos.
-//  Used by gallery.html and the "From the room" section on the homepage.
+//  Used by gallery.html and the "Events & content" section on the homepage.
 //
 //  videos – paste any YouTube link. The video starts from the
 //           beginning; add &t=43s to a link to start at 0:43.
@@ -12,8 +12,12 @@
 // ─────────────────────────────────────────────────────────────
 window.NXTUP_GALLERY = {
   videos: [
-    { url: 'https://www.youtube.com/watch?v=l_Gd74_5wnY', title: 'NXTUP video 1' },
-    { url: 'https://www.youtube.com/watch?v=5ZIuvGX5fC0', title: 'NXTUP video 2' }
+    // kicker: small label · title: shown under the video · startup: slug of a
+    // startup page to link to ('' for none). The first video is shown large.
+    { url: 'https://www.youtube.com/watch?v=l_Gd74_5wnY', kicker: 'NXTUP TALKS', title: 'Dr. Rebekka Hofmann, myHLTH', startup: 'myhlth' },
+    { url: 'https://www.youtube.com/watch?v=5ZIuvGX5fC0', kicker: 'NXTUP TALKS', title: 'Viktor Redecker, Papiria', startup: 'papiria' },
+    { url: 'https://www.youtube.com/watch?v=UMFO_o7tCmc', kicker: 'FOUNDER STORY', title: 'Building AI products from scratch, with Luigi Russo', startup: '' },
+    { url: 'https://www.youtube.com/watch?v=dSfAQ9_HIYI', kicker: 'FOUNDER TALK', title: 'Running & building, with Fabienne Maia', startup: 'augo-training' }
   ],
   photos: [
     { src: 'assets/gallery/pitch-from-the-audience.jpg', thumb: 'assets/gallery/thumbs/pitch-from-the-audience.jpg', w: 800, h: 533, alt: "A founder pitching on stage, seen from the audience" },
