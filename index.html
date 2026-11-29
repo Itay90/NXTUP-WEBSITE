@@ -308,11 +308,23 @@
   .nx-h-btn-solid { color: #0A0B0C; background: #9BE8B4; }
   .nx-h-btn-line { color: #9BE8B4; border: 1.5px solid #9BE8B4; }
   .nx-h-fade { opacity: 0; transform: translateY(16px); animation: nx-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  /* Next event: minimal date block */
+  .nx-next { background: #0A0B0C; color: #9BE8B4; border-top: 1px solid rgba(155,232,180,0.18); }
+  .nx-next-inner { max-width: 1360px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: clamp(24px, 3.5vw, 40px); }
+  .nx-next-top { display: flex; justify-content: space-between; gap: 16px; }
+  .nx-next-date { display: flex; align-items: flex-end; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; }
+  .nx-next-day { font-weight: 900; font-size: clamp(150px, 30vw, 420px); line-height: 0.76; letter-spacing: -0.07em; color: #9BE8B4; }
+  .nx-next-when { display: flex; flex-direction: column; gap: 12px; padding-bottom: clamp(4px, 1vw, 14px); }
+  .nx-next-month { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(52px, 8vw, 120px); line-height: 0.9; letter-spacing: -0.02em; color: #9BE8B4; }
+  .nx-next-rule { height: 1px; background: rgba(155,232,180,0.4); }
+  .nx-next-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 32px; flex-wrap: wrap; }
+  .nx-next-pulse { width: 8px; height: 8px; border-radius: 50%; background: #9BE8B4; animation: nx-pulse 1.8s ease-in-out infinite; }
+  @keyframes nx-pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(155,232,180,0.5); } 50% { opacity: 0.55; box-shadow: 0 0 0 6px rgba(155,232,180,0); } }
   @keyframes nx-rise { to { transform: translateY(0); } }
   @keyframes nx-draw { to { transform: scaleX(1); } }
   @keyframes nx-fade { to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .nx-h-up, .nx-h-rule, .nx-h-fade { animation: none; transform: none; opacity: 1; }
+    .nx-h-up, .nx-h-rule, .nx-h-fade, .nx-next-pulse { animation: none; transform: none; opacity: 1; }
   }
 
   /* Green marquee under the hero: two identical groups slide left forever */
@@ -506,37 +518,29 @@
     </div>
   </section>
 
-  <section id="event" data-screen-label="Next event" style="max-width: 1360px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 48px);">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vw, 56px);">
-      <div style="display: flex; flex-direction: column; gap: 14px;">
+  <section id="event" data-screen-label="Next event" class="nx-next">
+    <div class="nx-next-inner">
+      <div class="nx-next-top">
         <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">NEXT EVENT</span>
-        <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">Networking &amp; <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">Pitch Night</span></h2>
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: rgba(155,232,180,0.6);">NXTUP #4</span>
       </div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px;">
-      <div class="nx-event-img" style="position: relative; min-height: 460px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(245,240,232,0.14);">
-        <img src="assets/img/flux-bar-zurich.jpg" alt="Flux Bar, Zurich" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,11,12,0) 40%, rgba(10,11,12,0.9) 100%);"></div>
-        <span style="position: absolute; left: 24px; bottom: 24px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.16em; color: #0A0B0C; background: #9BE8B4; padding: 10px 16px; border-radius: 999px;">FLUX BAR · ZURICH</span>
+      <div class="nx-next-date" aria-label="Tuesday, 26 January 2027">
+        <span class="nx-next-day" aria-hidden="true">26</span>
+        <span class="nx-next-when" aria-hidden="true">
+          <span class="nx-next-month">January</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: rgba(155,232,180,0.7);">TUESDAY · 2027</span>
+        </span>
       </div>
-      <div class="nx-event-card" style="background: #F5F0E8; color: #0A0B0C; border-radius: 28px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px;">
-        <div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap;">
-          <span style="font-weight: 900; font-size: clamp(96px, 12vw, 168px); line-height: 0.8; letter-spacing: -0.06em;">27</span>
-          <span style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px;">
-            <span style="font-weight: 900; font-size: clamp(32px, 3.6vw, 48px); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase;">October</span>
-            <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1;">Tuesday</span>
-          </span>
+      <div class="nx-next-rule" aria-hidden="true"></div>
+      <div class="nx-next-bottom">
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 560px;">
+          <span style="display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; color: #9BE8B4;"><span class="nx-next-pulse" aria-hidden="true"></span>DETAILS COMING SOON</span>
+          <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; color: rgba(155,232,180,0.82); text-wrap: pretty;">New startups, new investors, one night. Be the first to know when registration opens.</p>
         </div>
-        <p class="nx-event-copy" style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.25; text-wrap: pretty;">The no-nonsense business conference. Founders pitch, investors share what they look for, and the rest of the night is for real conversations.</p>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em;">ON STAGE</span>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <a href="startup.html?s=beyond-bot" style="color: #0A0B0C; font-weight: 700; font-size: 15px; border: 1.5px solid #0A0B0C; padding: 9px 14px; border-radius: 999px;" style-hover="background: #0A0B0C; color: #9BE8B4;">Janina &amp; Lucas Glavaš · beyond-bot.ai ↗</a>
-            <a href="startup.html?s=herencia" style="color: #0A0B0C; font-weight: 700; font-size: 15px; border: 1.5px solid #0A0B0C; padding: 9px 14px; border-radius: 999px;" style-hover="background: #0A0B0C; color: #9BE8B4;">Luca Ceccarelli · HERENCIA ↗</a>
-            <a href="startup.html?s=clino" style="color: #0A0B0C; font-weight: 700; font-size: 15px; border: 1.5px solid #0A0B0C; padding: 9px 14px; border-radius: 999px;" style-hover="background: #0A0B0C; color: #9BE8B4;">Salva Jovells · Clino ↗</a>
-          </div>
+        <div class="nx-hero-ctas">
+          <a href="#newsletter" class="nx-h-btn nx-h-btn-solid" style-hover="background: #F5F0E8; color: #0A0B0C;">Notify me <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
+          <a href="startups.html" class="nx-h-btn nx-h-btn-line" style-hover="background: #9BE8B4; color: #0A0B0C;">See past startups</a>
         </div>
-        <a class="nx-event-cta" href="#event" style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 900; font-size: 22px; letter-spacing: -0.02em; color: #9BE8B4; background: #0A0B0C; padding: 22px 28px; border-radius: 999px;" style-hover="background: #2A2C2F; color: #9BE8B4;">Register now <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px;">→</span></a>
       </div>
     </div>
   </section>
