@@ -288,6 +288,8 @@
   .nx-menu-btn { align-items: center; justify-content: center; height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(245,240,232,0.45); background: transparent; color: #F5F0E8; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .nx-founders::-webkit-scrollbar { display: none; }
   section[id] { scroll-margin-top: 72px; }
+  .nx-play .nx-play-btn { transition: transform 0.25s ease; }
+  .nx-play:hover .nx-play-btn { transform: translate(-50%, -50%) scale(1.08) !important; }
 
   /* Hero: black, green, animated type */
   .nx-hero { background: #0A0B0C; color: #9BE8B4; border-bottom: 1px solid rgba(155,232,180,0.18); }
@@ -340,6 +342,7 @@
 
     /* What-we-do page: service blocks stack, image first */
     .nx-svc { grid-template-columns: 1fr !important; }
+    .nx-about { grid-template-columns: 1fr !important; }
     .nx-svc-media { min-height: 380px !important; }
   }
   @media (min-width: 901px) {
@@ -403,6 +406,9 @@
     .nx-ms-photo { border-radius: 16px !important; }
     .nx-ms-cap { left: 16px !important; right: 16px !important; bottom: 16px !important; gap: 12px !important; }
     .nx-ms-play { width: 48px !important; height: 48px !important; font-size: 18px !important; }
+
+    /* Who we are */
+    .nx-about-video { border-radius: 18px !important; }
 
     /* Footer */
     .nx-footer-top { gap: 36px !important; }
@@ -470,6 +476,36 @@
     </div>
   </div>
   </div>
+
+  <section id="about" data-screen-label="Who we are">
+    <div class="nx-about" style="max-width: 1360px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 72px); align-items: center;">
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">WHO WE ARE</span>
+        <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 6vw, 84px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">We bring the room <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">together.</span></h2>
+        <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.3; color: rgba(245,240,232,0.86); text-wrap: pretty;">NXTUP is a Zurich-based network that puts startups and investors in the same room. Founders pitch on stage, investors listen up close, and the best conversations happen over a drink afterwards.</p>
+        <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.3; color: rgba(245,240,232,0.7); text-wrap: pretty;">Beyond our own nights, we produce corporate events and create content that helps brands grow, from the first spark to the final spotlight.</p>
+        <div class="nx-about-stats" style="display: flex; gap: 12px 36px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid rgba(245,240,232,0.14);">
+          <span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 900; font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; color: #9BE8B4;">{{ eventCount }}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; color: rgba(245,240,232,0.6);">EVENTS</span></span>
+          <span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 900; font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; color: #9BE8B4;">{{ startupCount }}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; color: rgba(245,240,232,0.6);">STARTUPS ON STAGE</span></span>
+          <span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 900; font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; color: #9BE8B4;">ZRH</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; color: rgba(245,240,232,0.6);">ZURICH, SWITZERLAND</span></span>
+        </div>
+        <a href="what-we-do.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO →</a>
+      </div>
+      <div class="nx-about-video" style="position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #141618; border: 1px solid rgba(245,240,232,0.14);">
+        <sc-if value="{{ videoOn }}">
+          <iframe src="https://www.youtube-nocookie.com/embed/29DE5xOELEU?autoplay=1&amp;rel=0&amp;modestbranding=1" title="NXTUP Network" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" sc-camel-allow-full-screen="true" sc-camel-referrer-policy="strict-origin-when-cross-origin" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;"></iframe>
+        </sc-if>
+        <sc-if value="{{ videoOff }}">
+          <button type="button" aria-label="Play the NXTUP video" sc-camel-on-click="{{ playVideo }}" class="nx-play" style="position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #141618; cursor: pointer; display: block;">
+            <img src="https://i.ytimg.com/vi/29DE5xOELEU/hqdefault.jpg" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+            <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,11,12,0.1) 40%, rgba(10,11,12,0.7) 100%);"></span>
+            <span class="nx-play-btn" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(64px, 8vw, 96px); height: clamp(64px, 8vw, 96px); border-radius: 50%; background: #9BE8B4; color: #0A0B0C; display: inline-flex; align-items: center; justify-content: center; font-size: clamp(22px, 2.6vw, 32px); padding-left: 5px; box-sizing: border-box;">▶</span>
+            <span style="position: absolute; left: 24px; bottom: 20px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; color: #F5F0E8;">WATCH · NXTUP</span>
+          </button>
+        </sc-if>
+      </div>
+    </div>
+  </section>
 
   <section id="event" data-screen-label="Next event" style="max-width: 1360px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 48px);">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vw, 56px);">
@@ -674,7 +710,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  state = { email: '', submitted: false, menuOpen: false, failed: {} };
+  state = { email: '', submitted: false, menuOpen: false, failed: {}, videoOn: false };
   componentDidMount() {
     // The page is rendered after load, so the browser can't jump to #section itself.
     const id = decodeURIComponent(location.hash.slice(1));
@@ -689,6 +725,10 @@ class Component extends DCLogic {
     return {
       startups,
       startupCount: allStartups.length,
+      eventCount: (window.NXTUP_EVENTS || []).length,
+      videoOn: this.state.videoOn,
+      videoOff: !this.state.videoOn,
+      playVideo: () => this.setState({ videoOn: true }),
       photoCount: ((window.NXTUP_GALLERY || {}).photos || []).length,
       videoCount: ((window.NXTUP_GALLERY || {}).videos || []).length,
       email: this.state.email,
