@@ -445,6 +445,7 @@
         <span style="width: 9px; height: 9px; border-radius: 50%; background: #9BE8B4; display: inline-block;"></span>
       </a>
       <nav class="nx-nav" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.14em;">
+        <a class="nx-navlink" href="about.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">ABOUT</a>
         <a class="nx-navlink" href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
         <a class="nx-navlink" href="#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">NEXT EVENT</a>
         <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
@@ -455,6 +456,7 @@
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="nx-mobile-menu" aria-label="Mobile">
+        <a href="about.html" sc-camel-on-click="{{ closeMenu }}">About <span>→</span></a>
         <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
         <a href="#event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
         <a href="startups.html" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
@@ -500,7 +502,10 @@
           <span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 900; font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; color: #9BE8B4;">{{ startupCount }}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; color: rgba(245,240,232,0.6);">STARTUPS ON STAGE</span></span>
           <span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-weight: 900; font-size: 44px; line-height: 0.9; letter-spacing: -0.04em; color: #9BE8B4;">ZRH</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; color: rgba(245,240,232,0.6);">ZURICH, SWITZERLAND</span></span>
         </div>
-        <a href="what-we-do.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO →</a>
+        <div style="display: flex; gap: 12px 28px; flex-wrap: wrap;">
+          <a href="about.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #F5F0E8;" style-hover="color: #9BE8B4;">MEET THE FOUNDERS →</a>
+          <a href="what-we-do.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO →</a>
+        </div>
       </div>
       <div class="nx-about-video" style="position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #141618; border: 1px solid rgba(245,240,232,0.14);">
         <sc-if value="{{ videoOn }}">
@@ -691,6 +696,7 @@
         <div style="display: flex; gap: clamp(40px, 6vw, 96px); flex-wrap: wrap;">
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">EXPLORE</span>
+            <a href="about.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">About</a>
             <a href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
             <a href="#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
             <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
