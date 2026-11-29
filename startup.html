@@ -421,10 +421,12 @@
       <a href="startups.html" style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(28px, 4vw, 48px); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; letter-spacing: 0.16em; color: rgba(245,240,232,0.7);" style-hover="color: #9BE8B4;">← ALL STARTUPS</a>
       <div class="nx-fp-hero" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: end;">
         <div class="nx-fp-photo" style="position: relative; aspect-ratio: 4 / 4.4; border-radius: 28px; overflow: hidden; background: #1E2022; border: 1px solid rgba(245,240,232,0.14);">
-          <sc-if value="{{ s.hasImg }}">
-            <img src="{{ s.img }}" alt="{{ s.byline }}, {{ s.name }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ s.pos }}; display: block; filter: grayscale(1) contrast(1.05);">
+          <sc-if value="{{ s.hasLogo }}">
+            <div style="position: absolute; inset: 0; background: {{ s.logoBg }}; display: flex; align-items: center; justify-content: center; padding: {{ s.logoPad }};">
+              <img src="{{ s.logo }}" alt="{{ s.name }} logo" loading="lazy" sc-camel-on-error="{{ s.onLogoError }}" style="width: 100%; height: 100%; object-fit: {{ s.logoFit }}; display: block;">
+            </div>
           </sc-if>
-          <sc-if value="{{ s.noImg }}">
+          <sc-if value="{{ s.noLogo }}">
             <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ s.tileBg }}; color: {{ s.tileFg }}; background-image: linear-gradient(rgba(10,11,12,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10,11,12,0.08) 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: flex-end; padding: 6% 8%;">
               <span class="nx-sp-letter" style="font-weight: 900; line-height: 0.78; letter-spacing: -0.06em;">{{ s.letter }}</span>
             </div>
@@ -434,20 +436,10 @@
           <a href="{{ s.ev.url }}" target="_blank" rel="noopener" style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;" style-hover="color: #F5F0E8;">PITCHED AT {{ s.evLabel }} ↗</a>
           <h1 style="margin: 0; font-weight: 900; font-size: clamp(46px, 7.5vw, 112px); line-height: 0.88; letter-spacing: -0.05em; text-transform: uppercase; overflow-wrap: anywhere;">{{ s.name }}</h1>
           <p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.15; color: #9BE8B4; text-wrap: pretty;">{{ s.line }}</p>
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; color: rgba(245,240,232,0.6);">FOUNDED BY</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <sc-for list="{{ s.founders }}" as="p">
-                <span style="display: inline-flex; align-items: baseline; gap: 8px; border: 1.5px solid rgba(245,240,232,0.35); padding: 10px 16px; border-radius: 999px;"><span style="font-weight: 800; font-size: 16px;">{{ p.name }}</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 17px; color: rgba(245,240,232,0.7);">{{ p.role }}</span></span>
-              </sc-for>
-            </div>
-          </div>
+          <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; color: rgba(245,240,232,0.6);">FOUNDED BY <span style="color: #F5F0E8;">{{ s.bylineUpper }}</span></p>
           <div class="nx-fp-ctas" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px;">
             <sc-if value="{{ s.website }}">
               <a href="{{ s.website }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #0A0B0C; background: #9BE8B4; padding: 16px 26px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">Visit website <span>↗</span></a>
-            </sc-if>
-            <sc-if value="{{ hasVideo }}">
-              <a href="#video" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: #F5F0E8; border: 1.5px solid rgba(245,240,232,0.6); padding: 16px 26px; border-radius: 999px;" style-hover="border-color: #9BE8B4; color: #9BE8B4;">Watch the pitch <span>▶</span></a>
             </sc-if>
           </div>
         </div>
@@ -471,28 +463,6 @@
   </section>
   </sc-if>
 
-  <section id="video" data-screen-label="Video" style="border-bottom: 1px solid rgba(245,240,232,0.1);">
-    <div style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px);">
-      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(28px, 4vw, 48px);">
-        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">THE PITCH</span>
-        <h2 style="margin: 0; font-weight: 900; font-size: clamp(40px, 6vw, 84px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">Live on <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">stage.</span></h2>
-      </div>
-      <div class="nx-fp-video" style="position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #141618; border: 1px solid rgba(245,240,232,0.14);">
-        <sc-if value="{{ hasVideo }}">
-          <iframe src="https://www.youtube-nocookie.com/embed/{{ videoId }}?rel=0&amp;modestbranding=1" title="{{ s.name }} — NXTUP pitch" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" sc-camel-allow-full-screen="true" sc-camel-referrer-policy="strict-origin-when-cross-origin" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;"></iframe>
-        </sc-if>
-        <sc-if value="{{ noVideo }}">
-          <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(155,232,180,0.12), transparent 60%);"></div>
-          <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(155,232,180,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(155,232,180,0.07) 1px, transparent 1px); background-size: 48px 48px;"></div>
-          <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px; text-align: center;">
-            <span style="width: clamp(56px, 8vw, 88px); height: clamp(56px, 8vw, 88px); border-radius: 50%; border: 1.5px solid #9BE8B4; color: #9BE8B4; display: inline-flex; align-items: center; justify-content: center; font-size: clamp(20px, 2.6vw, 30px); padding-left: 4px; box-sizing: border-box;">▶</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #F5F0E8;">VIDEO COMING SOON</span>
-          </div>
-        </sc-if>
-      </div>
-    </div>
-  </section>
-
   <section data-screen-label="More startups">
     <div style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px);">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px);">
@@ -507,10 +477,12 @@
         <sc-for list="{{ others }}" as="o">
           <a href="{{ o.href }}" style="display: flex; flex-direction: column; color: #F5F0E8; background: #141618; border: 1px solid rgba(245,240,232,0.12); border-radius: 20px; overflow: hidden;" style-hover="border-color: #9BE8B4; color: #F5F0E8;">
             <div class="nx-founder-img nx-fc-img" style="position: relative; aspect-ratio: 1 / 1; background: #1E2022; overflow: hidden;">
-              <sc-if value="{{ o.hasImg }}">
-                <img src="{{ o.img }}" alt="{{ o.byline }}, {{ o.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ o.pos }}; display: block; filter: grayscale(1) contrast(1.05);">
+              <sc-if value="{{ o.hasLogo }}">
+                <div style="position: absolute; inset: 0; background: {{ o.logoBg }}; display: flex; align-items: center; justify-content: center; padding: {{ o.logoPad }};">
+                  <img src="{{ o.logo }}" alt="{{ o.name }} logo" loading="lazy" sc-camel-on-error="{{ o.onLogoError }}" style="width: 100%; height: 100%; object-fit: {{ o.logoFit }}; display: block;">
+                </div>
               </sc-if>
-              <sc-if value="{{ o.noImg }}">
+              <sc-if value="{{ o.noLogo }}">
                 <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ o.tileBg }}; color: {{ o.tileFg }}; background-image: linear-gradient(rgba(10,11,12,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10,11,12,0.08) 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: flex-end; padding: 6% 8%;">
                   <span style="font-weight: 900; font-size: clamp(96px, 9vw, 140px); line-height: 0.78; letter-spacing: -0.06em;">{{ o.letter }}</span>
                 </div>
@@ -560,8 +532,8 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  state = { menuOpen: false };
-  all() { return window.nxtupStartups ? window.nxtupStartups() : []; }
+  state = { menuOpen: false, failed: {} };
+  all() { return window.nxtupStartups ? window.nxtupStartups(this.state.failed, (slug) => { if (!this.state.failed[slug]) this.setState({ failed: { ...this.state.failed, [slug]: true } }); }) : []; }
   current() {
     const slug = new URLSearchParams(location.search).get('s');
     return this.all().find(x => x.slug === slug) || null;
@@ -579,22 +551,11 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.current();
-    // Accepts youtube.com/watch?v=…, youtu.be/…, /shorts/…, /embed/…, /live/… or a bare video id.
-    const ytId = (u) => {
-      if (!u) return '';
-      const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
-      if (m) return m[1];
-      return /^[\w-]{11}$/.test(String(u).trim()) ? String(u).trim() : '';
-    };
-    const videoId = s ? ytId(s.video) : '';
     // other startups: same event first, then the rest
     const others = s ? this.all().filter(x => x.slug !== s.slug).sort((a, b) => (b.event === s.event) - (a.event === s.event)) : [];
     return {
       found: !!s,
-      s: s || {},
-      videoId,
-      hasVideo: !!videoId,
-      noVideo: !videoId,
+      s: s ? { ...s, bylineUpper: s.byline.toUpperCase() } : {},
       hasAbout: !!(s && s.about.length),
       others,
       menuOpen: this.state.menuOpen,

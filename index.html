@@ -501,10 +501,12 @@
         <sc-for list="{{ startups }}" as="s">
           <a href="{{ s.href }}" style="display: flex; flex-direction: column; color: #F5F0E8; background: #141618; border: 1px solid rgba(245,240,232,0.12); border-radius: 24px; overflow: hidden;" style-hover="border-color: #9BE8B4; color: #F5F0E8;">
             <div class="nx-founder-img nx-fc-img" style="position: relative; aspect-ratio: 4 / 4.4; background: #1E2022; overflow: hidden;">
-              <sc-if value="{{ s.hasImg }}">
-                <img src="{{ s.img }}" alt="{{ s.byline }}, {{ s.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ s.pos }}; display: block; filter: grayscale(1) contrast(1.05);">
+              <sc-if value="{{ s.hasLogo }}">
+                <div style="position: absolute; inset: 0; background: {{ s.logoBg }}; display: flex; align-items: center; justify-content: center; padding: {{ s.logoPad }};">
+                  <img src="{{ s.logo }}" alt="{{ s.name }} logo" loading="lazy" sc-camel-on-error="{{ s.onLogoError }}" style="width: 100%; height: 100%; object-fit: {{ s.logoFit }}; display: block;">
+                </div>
               </sc-if>
-              <sc-if value="{{ s.noImg }}">
+              <sc-if value="{{ s.noLogo }}">
                 <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ s.tileBg }}; color: {{ s.tileFg }}; background-image: linear-gradient(rgba(10,11,12,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10,11,12,0.08) 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: flex-end; padding: 6% 8%;">
                   <span style="font-weight: 900; font-size: clamp(140px, 14vw, 220px); line-height: 0.78; letter-spacing: -0.06em;">{{ s.letter }}</span>
                 </div>
@@ -653,7 +655,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  state = { email: '', submitted: false, menuOpen: false };
+  state = { email: '', submitted: false, menuOpen: false, failed: {} };
   componentDidMount() {
     // The page is rendered after load, so the browser can't jump to #section itself.
     const id = decodeURIComponent(location.hash.slice(1));
@@ -663,7 +665,7 @@ class Component extends DCLogic {
     setTimeout(go, 500);
   }
   renderVals() {
-    const allStartups = window.nxtupStartups ? window.nxtupStartups() : [];
+    const allStartups = window.nxtupStartups ? window.nxtupStartups(this.state.failed, (slug) => { if (!this.state.failed[slug]) this.setState({ failed: { ...this.state.failed, [slug]: true } }); }) : [];
     const startups = allStartups.slice(0, 4); // first 4 in startups-data.js
     return {
       startups,
