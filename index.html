@@ -289,6 +289,30 @@
   .nx-founders::-webkit-scrollbar { display: none; }
   section[id] { scroll-margin-top: 72px; }
 
+  /* Hero: black, green, animated type */
+  .nx-hero { background: #0A0B0C; color: #9BE8B4; border-bottom: 1px solid rgba(155,232,180,0.18); }
+  .nx-hero .nx-hero-inner { max-width: 1360px; margin: 0 auto; min-height: calc(100svh - 72px); box-sizing: border-box; padding: clamp(48px, 8vw, 120px) clamp(20px, 4vw, 48px) clamp(40px, 6vw, 80px); display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 3.5vw, 40px); }
+  .nx-h-title { margin: 0; display: flex; flex-direction: column; color: #9BE8B4; }
+  .nx-h-word { display: flex; font-weight: 900; text-transform: uppercase; font-size: clamp(72px, 21vw, 300px); line-height: 0.82; letter-spacing: -0.055em; }
+  .nx-h-mask { display: inline-block; overflow: hidden; padding: 0.04em 0.02em 0.06em; margin: -0.04em -0.02em -0.06em; }
+  .nx-h-mask-it { align-self: flex-start; padding: 0.02em 0.12em 0.14em 0.02em; margin: -0.02em -0.12em -0.14em -0.02em; }
+  .nx-h-up { display: inline-block; transform: translateY(110%); animation: nx-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  .nx-h-it { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(56px, 14vw, 210px); line-height: 0.9; letter-spacing: -0.02em; }
+  .nx-h-rule { height: 1px; background: rgba(155,232,180,0.4); transform: scaleX(0); transform-origin: left; animation: nx-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards; }
+  .nx-h-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 32px; flex-wrap: wrap; }
+  .nx-hero .nx-hero-copy { margin: 0; max-width: 600px; font-family: 'Instrument Serif', serif; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; color: rgba(155,232,180,0.82); text-wrap: pretty; }
+  .nx-hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .nx-h-btn { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; padding: 18px 28px; border-radius: 999px; }
+  .nx-h-btn-solid { color: #0A0B0C; background: #9BE8B4; }
+  .nx-h-btn-line { color: #9BE8B4; border: 1.5px solid #9BE8B4; }
+  .nx-h-fade { opacity: 0; transform: translateY(16px); animation: nx-fade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  @keyframes nx-rise { to { transform: translateY(0); } }
+  @keyframes nx-draw { to { transform: scaleX(1); } }
+  @keyframes nx-fade { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .nx-h-up, .nx-h-rule, .nx-h-fade { animation: none; transform: none; opacity: 1; }
+  }
+
   /* Green marquee under the hero: two identical groups slide left forever */
   .nx-marquee { background: #9BE8B4; color: #0A0B0C; overflow: hidden; border-top: 1px solid #0A0B0C; border-bottom: 1px solid #0A0B0C; padding: clamp(14px, 1.8vw, 22px) 0; user-select: none; }
   .nx-mq-track { display: flex; width: max-content; animation: nx-marquee 90s linear infinite; will-change: transform; }
@@ -321,7 +345,6 @@
   @media (min-width: 901px) {
     .nx-svc-rev .nx-svc-media { order: 2; }
     /* hero photo: widen so the speaker sits right of the headline */
-    .nx-hero-img { width: 140% !important; object-position: 50% 35% !important; }
   }
 
   @media (max-width: 720px) {
@@ -423,22 +446,18 @@
     </sc-if>
   </header>
 
-  <section id="top" data-screen-label="Hero" style="position: relative; overflow: hidden; border-bottom: 1px solid rgba(245,240,232,0.1);">
-    <img class="nx-hero-img" src="assets/img/hero-nxtup-stage-talk.jpg" alt="Host speaking on stage at the first NXTUP event" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block;">
-    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,11,12,0.96) 0%, rgba(10,11,12,0.86) 38%, rgba(10,11,12,0.45) 68%, rgba(10,11,12,0.3) 100%);"></div>
-    <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(155,232,180,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(155,232,180,0.07) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="nx-hero-inner" style="position: relative; max-width: 1360px; margin: 0 auto; padding: clamp(72px, 12vw, 160px) clamp(20px, 4vw, 48px) clamp(56px, 8vw, 104px); display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px);">
-      <h1 style="margin: 0; display: flex; flex-direction: column; font-weight: 900; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.055em;">
-        <span style="font-size: clamp(72px, 15vw, 220px);">NXTUP</span>
-        <span style="display: flex; align-items: baseline; gap: clamp(12px, 2vw, 28px); flex-wrap: wrap;">
-          <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; font-size: clamp(64px, 13vw, 196px); color: #9BE8B4;">Network.</span>
-        </span>
+  <section id="top" data-screen-label="Hero" class="nx-hero">
+    <div class="nx-hero-inner">
+      <h1 class="nx-h-title" aria-label="NXTUP Network.">
+        <span class="nx-h-word" aria-hidden="true"><span class="nx-h-mask"><span class="nx-h-up" style="animation-delay: 0.08s;">N</span></span><span class="nx-h-mask"><span class="nx-h-up" style="animation-delay: 0.15s;">X</span></span><span class="nx-h-mask"><span class="nx-h-up" style="animation-delay: 0.22s;">T</span></span><span class="nx-h-mask"><span class="nx-h-up" style="animation-delay: 0.29s;">U</span></span><span class="nx-h-mask"><span class="nx-h-up" style="animation-delay: 0.36s;">P</span></span></span>
+        <span class="nx-h-mask nx-h-mask-it" aria-hidden="true"><span class="nx-h-up nx-h-it" style="animation-delay: 0.55s;">Network.</span></span>
       </h1>
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;">
-        <p class="nx-hero-copy" style="margin: 0; max-width: 620px; font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; text-wrap: pretty;">We create events across Switzerland where you discover the most interesting founders, and meet the investors who can bring their ideas to life.</p>
-        <div class="nx-hero-ctas" style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="#event" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #0A0B0C; background: #9BE8B4; padding: 18px 28px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">See the next event <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
-          <a href="#startups" style="display: inline-flex; align-items: center; font-weight: 800; font-size: 17px; color: #F5F0E8; border: 1.5px solid rgba(245,240,232,0.6); padding: 18px 28px; border-radius: 999px;" style-hover="border-color: #9BE8B4; color: #9BE8B4;">Meet the startups</a>
+      <div class="nx-h-rule" aria-hidden="true"></div>
+      <div class="nx-h-bottom">
+        <p class="nx-hero-copy nx-h-fade" style="animation-delay: 1.15s;">We create events across Switzerland where you discover the most interesting founders, and meet the investors who can bring their ideas to life.</p>
+        <div class="nx-hero-ctas nx-h-fade" style="animation-delay: 1.3s;">
+          <a href="#event" class="nx-h-btn nx-h-btn-solid" style-hover="background: #F5F0E8; color: #0A0B0C;">See the next event <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
+          <a href="#startups" class="nx-h-btn nx-h-btn-line" style-hover="background: #9BE8B4; color: #0A0B0C;">Meet the startups</a>
         </div>
       </div>
     </div>
