@@ -380,6 +380,7 @@
         <span style="width: 9px; height: 9px; border-radius: 50%; background: #9BE8B4; display: inline-block;"></span>
       </a>
       <nav class="nx-nav" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.14em;">
+        <a class="nx-navlink" href="index.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">HOME</a>
         <a class="nx-navlink" href="about.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">ABOUT</a>
         <a class="nx-navlink" href="what-we-do.html" aria-current="page" style="color: #9BE8B4;">WHAT WE DO</a>
         <a class="nx-navlink" href="index.html#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">NEXT EVENT</a>
@@ -391,6 +392,7 @@
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="nx-mobile-menu" aria-label="Mobile">
+        <a href="index.html" sc-camel-on-click="{{ closeMenu }}">Home <span>→</span></a>
         <a href="about.html" sc-camel-on-click="{{ closeMenu }}">About <span>→</span></a>
         <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
         <a href="index.html#event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
