@@ -611,7 +611,9 @@
           <a href="{{ p.href }}" style="display: flex; flex-direction: column; color: #F5F0E8; background: #141618; border: 1px solid rgba(245,240,232,0.12); border-radius: 24px; overflow: hidden;" style-hover="border-color: #9BE8B4; color: #F5F0E8;">
             <div class="nx-founder-img nx-fc-img" style="position: relative; aspect-ratio: 4 / 4.4; background: #1E2022; overflow: hidden;">
               <sc-if value="{{ p.hasPhoto }}">
-                <img src="{{ p.photo }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ p.pos }}; display: block; filter: grayscale(1) contrast(1.05);">
+                <div style="position: absolute; inset: 0; background: {{ p.tileBg }}; background-image: linear-gradient(rgba(10,11,12,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10,11,12,0.08) 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: center; justify-content: center;">
+                  <img src="{{ p.photo }}" alt="{{ p.name }}" loading="lazy" style="width: 74%; aspect-ratio: 1 / 1; height: auto; border-radius: 50%; object-fit: cover; object-position: {{ p.pos }}; display: block; filter: grayscale(1) contrast(1.05); box-shadow: 0 0 0 6px rgba(10,11,12,0.12);">
+                </div>
               </sc-if>
               <sc-if value="{{ p.noPhoto }}">
                 <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ p.tileBg }}; color: {{ p.tileFg }}; background-image: linear-gradient(rgba(10,11,12,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10,11,12,0.08) 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: flex-end; padding: 6% 8%;">

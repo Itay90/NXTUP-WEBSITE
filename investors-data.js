@@ -10,7 +10,8 @@
 //  session   – what they shared on the NXTUP stage
 //  event     – id of the NXTUP event they spoke at
 //  linkedin / website – optional buttons
-//  photo/pos – optional photo; without one the card shows initials
+//  photo     – square photo (shown as a circle); without one the card
+//              shows initials
 // ─────────────────────────────────────────────────────────────
 window.NXTUP_INVESTORS = [
   // ── NXTUP #3 ──────────────────────────────────────────────
@@ -24,8 +25,8 @@ window.NXTUP_INVESTORS = [
     ],
     session: 'Investor insights at NXTUP #3: how a corporate venture investor looks at early-stage startups, and what it takes to grow from pre-seed to scale-up.',
     event: 'nxtup-3',
-    linkedin: '', website: '',
-    photo: '', pos: '50% 30%'
+    linkedin: 'https://www.linkedin.com/in/ivoronner/', website: '',
+    photo: 'assets/img/investors/ivo-ronner.jpg', pos: '50% 50%'
   },
   {
     slug: 'guillaume-beauverd',
@@ -37,8 +38,8 @@ window.NXTUP_INVESTORS = [
     ],
     session: 'Investor insights at NXTUP #3: his experience and hands-on feedback to help businesses scale effectively.',
     event: 'nxtup-3',
-    linkedin: '', website: '',
-    photo: '', pos: '50% 30%'
+    linkedin: 'https://www.linkedin.com/in/beauverd/', website: '',
+    photo: 'assets/img/investors/guillaume-beauverd.jpg', pos: '50% 50%'
   },
   // ── NXTUP #2 ──────────────────────────────────────────────
   {
@@ -51,8 +52,8 @@ window.NXTUP_INVESTORS = [
     ],
     session: 'Investor insights at NXTUP #2: lessons from someone who has been on both sides of the table, as an operator and as an investor.',
     event: 'nxtup-2',
-    linkedin: '', website: '',
-    photo: '', pos: '50% 30%'
+    linkedin: 'https://www.linkedin.com/in/alexander-fromm-4517875a/', website: '',
+    photo: 'assets/img/investors/alexander-fromm.jpg', pos: '50% 50%'
   },
   // ── NXTUP #1 ──────────────────────────────────────────────
   {
@@ -64,8 +65,8 @@ window.NXTUP_INVESTORS = [
     ],
     session: 'Investor insights at NXTUP #1: a look into investor decision-making through side-by-side startup comparisons, analysing business models, USPs and market positioning, followed by a Q&A on investment criteria and investor priorities.',
     event: 'nxtup-1',
-    linkedin: '', website: '',
-    photo: '', pos: '50% 30%'
+    linkedin: 'https://www.linkedin.com/in/vitaly-podoplelov/', website: '',
+    photo: 'assets/img/investors/vitaly-podoplelov.jpg', pos: '50% 50%'
   },
   {
     slug: 'maurice-staeheli',
@@ -77,8 +78,8 @@ window.NXTUP_INVESTORS = [
     ],
     session: 'Investor insights at NXTUP #1: what institutional and private investors really look for in a startup.',
     event: 'nxtup-1',
-    linkedin: '', website: '',
-    photo: '', pos: '50% 30%'
+    linkedin: 'https://www.linkedin.com/in/mauricestaeheli/', website: '',
+    photo: 'assets/img/investors/maurice-staeheli.jpg', pos: '50% 50%'
   }
 ];
 
