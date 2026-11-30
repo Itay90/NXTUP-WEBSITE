@@ -6,6 +6,7 @@
 <script src="investors-data.js"></script>
 <script src="gallery-data.js"></script>
 <script src="assets/js/dc-runtime.js"></script>
+<script src="forms-config.js"></script>
 </head>
 <body>
 <x-dc>
@@ -468,6 +469,7 @@
         <a href="investors.html" sc-camel-on-click="{{ closeMenu }}">Investors <span>→</span></a>
         <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
         <a href="#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
+        <a href="contact.html" sc-camel-on-click="{{ closeMenu }}">Contact <span>→</span></a>
       </nav>
     </sc-if>
   </header>
@@ -721,11 +723,14 @@
         <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
           <form class="nx-form" sc-camel-on-submit="{{ onSubmit }}" style="display: flex; gap: 10px; flex-wrap: wrap; background: #0A0B0C; padding: 10px; border-radius: 999px;">
             <input type="email" required="required" value="{{ email }}" sc-camel-on-change="{{ onEmail }}" placeholder="your@email.com" style="flex: 1; min-width: 180px; background: transparent; border: none; outline: none; color: #F5F0E8; font-family: Archivo, sans-serif; font-size: 18px; padding: 14px 20px;">
-            <button type="submit" style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 17px; color: #0A0B0C; background: #9BE8B4; border: none; padding: 16px 28px; border-radius: 999px; cursor: pointer;" style-hover="background: #F5F0E8;">Subscribe</button>
+            <button type="submit" disabled="{{ subscribing }}" style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 17px; color: #0A0B0C; background: #9BE8B4; border: none; padding: 16px 28px; border-radius: 999px; cursor: pointer;" style-hover="background: #F5F0E8;">{{ subLabel }}</button>
           </form>
         </sc-if>
         <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
           <div class="nx-done" style="display: flex; align-items: center; gap: 14px; background: #0A0B0C; color: #F5F0E8; padding: 22px 28px; border-radius: 999px; font-weight: 800; font-size: 18px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #9BE8B4; display: inline-block;"></span>You’re in. See you at the next one.</div>
+        </sc-if>
+        <sc-if value="{{ subError }}" hint-placeholder-val="{{ false }}">
+          <span role="alert" class="nx-fineprint" style="font-weight: 800; font-size: 15px; padding-left: 20px;">Something went wrong — please try again in a moment.</span>
         </sc-if>
         <span class="nx-fineprint" style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.1em; padding-left: 20px;">NO SPAM. UNSUBSCRIBE ANYTIME.</span>
       </div>
@@ -748,6 +753,7 @@
             <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
             <a href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Investors</a>
             <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
+            <a href="contact.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">FOLLOW</span>
@@ -767,7 +773,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  state = { email: '', submitted: false, menuOpen: false, failed: {}, videoOn: false };
+  state = { email: '', submitted: false, subscribing: false, subError: false, menuOpen: false, failed: {}, videoOn: false };
   componentDidMount() {
     // The page is rendered after load, so the browser can't jump to #section itself.
     const id = decodeURIComponent(location.hash.slice(1));
@@ -797,7 +803,16 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
       closeMenu: () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); },
       onEmail: e => this.setState({ email: e.target.value }),
-      onSubmit: e => { e.preventDefault(); this.setState({ submitted: true }); }
+      subscribing: this.state.subscribing,
+      subError: this.state.subError,
+      subLabel: this.state.subscribing ? 'Subscribing…' : 'Subscribe',
+      onSubmit: async e => {
+        e.preventDefault();
+        if (this.state.subscribing) return;
+        this.setState({ subscribing: true, subError: false });
+        const ok = await window.nxtupSubscribe(this.state.email.trim()); // adds the email to Kit (forms-config.js)
+        this.setState({ subscribing: false, submitted: ok, subError: !ok });
+      }
     };
   }
 }
