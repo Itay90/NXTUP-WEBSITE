@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  NXTUP gallery — the ONE place to edit photos and videos.
-//  Used by gallery.html and the "Events & content" section on the homepage.
+//  Used by /gallery and the "Events & content" section on the homepage.
 //
 //  videos – paste any YouTube link. The video starts from the
 //           beginning; add &t=43s to a link to start at 0:43.

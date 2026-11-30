@@ -6,7 +6,7 @@
 // Old founder pages now live on the startup pages.
 var map = {"rebekka-hofmann": "hlthy", "viktor-redecker": "papiria", "giulio-novelli": "closewise", "edoardo-darpa": "farorisk", "luca-ceccarelli": "herencia", "salva-jovells": "clino"};
 var f = new URLSearchParams(location.search).get('f');
-location.replace(map[f] ? 'startup.html?s=' + map[f] : 'startups.html');
+location.replace(map[f] ? '/startup?s=' + map[f] : '/startups');
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=startups.html"></noscript>
-</head><body><p>Moved to <a href="startups.html">startups.html</a>.</p></body></html>
+</head><body><p>Moved to <a href="/startups">startups.html</a>.</p></body></html>

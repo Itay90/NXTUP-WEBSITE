@@ -4,12 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Next Event — NXTUP Network</title>
 <meta name="description" content="NXTUP #4 — Tuesday 26 January 2027, Zurich. Startups pitch, investors take the stage, and the room connects. Details coming soon.">
-<link rel="canonical" href="https://www.nxtupnetwork.com/event.html">
+<link rel="canonical" href="https://www.nxtupnetwork.com/event">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NXTUP Network">
 <meta property="og:title" content="Next Event — NXTUP Network">
 <meta property="og:description" content="NXTUP #4 — Tuesday 26 January 2027, Zurich. Startups pitch, investors take the stage, and the room connects. Details coming soon.">
-<meta property="og:url" content="https://www.nxtupnetwork.com/event.html">
+<meta property="og:url" content="https://www.nxtupnetwork.com/event">
 <meta property="og:image" content="https://www.nxtupnetwork.com/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -432,33 +432,33 @@
 
   <header style="position: sticky; top: 0; z-index: 20; background: rgba(10,11,12,0.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(245,240,232,0.1);">
     <div class="nx-header-row" style="max-width: 1360px; margin: 0 auto; padding: 18px clamp(20px, 4vw, 48px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
-      <a href="index.html" sc-camel-on-click="{{ closeMenu }}" style="display: flex; align-items: center; gap: 10px; color: #F5F0E8;">
+      <a href="/" sc-camel-on-click="{{ closeMenu }}" style="display: flex; align-items: center; gap: 10px; color: #F5F0E8;">
         <span class="nx-logo-word" style="font-weight: 900; font-size: 28px; letter-spacing: -0.05em; line-height: 1;">NXTUP</span>
         <span style="width: 9px; height: 9px; border-radius: 50%; background: #9BE8B4; display: inline-block;"></span>
       </a>
       <nav class="nx-nav" style="display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.14em;">
-        <a class="nx-navlink" href="index.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">HOME</a>
-        <a class="nx-navlink" href="about.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">ABOUT</a>
-        <a class="nx-navlink" href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
-        <a class="nx-navlink" href="event.html" aria-current="page" style="color: #9BE8B4;">NEXT EVENT</a>
-        <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
-        <a class="nx-navlink" href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">INVESTORS</a>
-        <a class="nx-navlink" href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
-        <a class="nx-nav-cta" href="contact.html" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">CONTACT</a>
+        <a class="nx-navlink" href="/" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">HOME</a>
+        <a class="nx-navlink" href="/about" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">ABOUT</a>
+        <a class="nx-navlink" href="/what-we-do" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
+        <a class="nx-navlink" href="/event" aria-current="page" style="color: #9BE8B4;">NEXT EVENT</a>
+        <a class="nx-navlink" href="/startups" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
+        <a class="nx-navlink" href="/investors" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">INVESTORS</a>
+        <a class="nx-navlink" href="/gallery" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
+        <a class="nx-nav-cta" href="/contact" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">CONTACT</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
       </nav>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <nav class="nx-mobile-menu" aria-label="Mobile">
-        <a href="index.html" sc-camel-on-click="{{ closeMenu }}">Home <span>→</span></a>
-        <a href="about.html" sc-camel-on-click="{{ closeMenu }}">About <span>→</span></a>
-        <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
-        <a href="event.html" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
-        <a href="startups.html" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
-        <a href="investors.html" sc-camel-on-click="{{ closeMenu }}">Investors <span>→</span></a>
-        <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
-        <a href="index.html#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
-        <a href="contact.html" sc-camel-on-click="{{ closeMenu }}">Contact <span>→</span></a>
+        <a href="/" sc-camel-on-click="{{ closeMenu }}">Home <span>→</span></a>
+        <a href="/about" sc-camel-on-click="{{ closeMenu }}">About <span>→</span></a>
+        <a href="/what-we-do" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
+        <a href="/event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
+        <a href="/startups" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
+        <a href="/investors" sc-camel-on-click="{{ closeMenu }}">Investors <span>→</span></a>
+        <a href="/gallery" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
+        <a href="/#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
+        <a href="/contact" sc-camel-on-click="{{ closeMenu }}">Contact <span>→</span></a>
       </nav>
     </sc-if>
   </header>
@@ -482,7 +482,7 @@
         </div>
         <div class="nx-ev-ctas" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-start;">
           <a href="#notify" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #0A0B0C; background: #9BE8B4; padding: 18px 28px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">Notify me <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
-          <a href="contact.html?topic=pitch" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #F5F0E8; border: 1.5px solid rgba(245,240,232,0.5); padding: 18px 28px; border-radius: 999px;" style-hover="border-color: #9BE8B4; color: #9BE8B4;">Pitch at NXTUP #4</a>
+          <a href="/contact?topic=pitch" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #F5F0E8; border: 1.5px solid rgba(245,240,232,0.5); padding: 18px 28px; border-radius: 999px;" style-hover="border-color: #9BE8B4; color: #9BE8B4;">Pitch at NXTUP #4</a>
         </div>
       </div>
     </div>
@@ -526,13 +526,13 @@
         <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">Want to be <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em;">on stage?</span></h2>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px;">
-        <a href="contact.html?topic=pitch" style="display: flex; flex-direction: column; gap: 18px; justify-content: space-between; min-height: 240px; background: #0A0B0C; color: #F5F0E8; border-radius: 28px; padding: clamp(26px, 3vw, 40px);" style-hover="background: #1E2022;">
+        <a href="/contact?topic=pitch" style="display: flex; flex-direction: column; gap: 18px; justify-content: space-between; min-height: 240px; background: #0A0B0C; color: #F5F0E8; border-radius: 28px; padding: clamp(26px, 3vw, 40px);" style-hover="background: #1E2022;">
           <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">FOR STARTUPS</span>
           <span style="font-weight: 900; font-size: clamp(30px, 3.4vw, 46px); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;">Pitch your startup</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.3; color: rgba(245,240,232,0.78);">Building something ambitious? Apply for a slot and pitch in front of investors and the Zurich startup community.</span>
           <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: #9BE8B4;">APPLY TO PITCH →</span>
         </a>
-        <a href="contact.html?topic=investor" style="display: flex; flex-direction: column; gap: 18px; justify-content: space-between; min-height: 240px; background: #9BE8B4; color: #0A0B0C; border-radius: 28px; padding: clamp(26px, 3vw, 40px);" style-hover="background: #B5F0C8;">
+        <a href="/contact?topic=investor" style="display: flex; flex-direction: column; gap: 18px; justify-content: space-between; min-height: 240px; background: #9BE8B4; color: #0A0B0C; border-radius: 28px; padding: clamp(26px, 3vw, 40px);" style-hover="background: #B5F0C8;">
           <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em;">FOR INVESTORS</span>
           <span style="font-weight: 900; font-size: clamp(30px, 3.4vw, 46px); line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase;">Join the investor side</span>
           <span style="font-family: 'Instrument Serif', serif; font-size: 21px; line-height: 1.3;">Meet early-stage founders before everyone else does — or take the stage and share how you invest.</span>
@@ -601,13 +601,13 @@
         <div style="display: flex; gap: clamp(40px, 6vw, 96px); flex-wrap: wrap;">
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">EXPLORE</span>
-            <a href="about.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">About</a>
-            <a href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
-            <a href="event.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
-            <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
-            <a href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Investors</a>
-            <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
-            <a href="contact.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact</a>
+            <a href="/about" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">About</a>
+            <a href="/what-we-do" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
+            <a href="/event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
+            <a href="/startups" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
+            <a href="/investors" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Investors</a>
+            <a href="/gallery" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
+            <a href="/contact" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">FOLLOW</span>
@@ -618,7 +618,7 @@
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">CONTACT</span>
             <a href="mailto:info@nxtupnetwork.com" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">info@nxtupnetwork.com</a>
-            <a href="contact.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact form</a>
+            <a href="/contact" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact form</a>
           </div>
         </div>
       </div>
@@ -647,7 +647,7 @@ class Component extends DCLogic {
     const n = (k, w) => k + ' ' + w + (k === 1 ? '' : 's');
     const past = (window.NXTUP_EVENTS || []).map(e => {
       const st = startups.filter(x => x.event === e.id).length, inv = investors.filter(x => x.event === e.id).length;
-      return { ...e, metaUpper: (e.date + ' · ' + e.venue).toUpperCase(), startupsHref: 'startups.html#' + e.id,
+      return { ...e, metaUpper: (e.date + ' · ' + e.venue).toUpperCase(), startupsHref: '/startups#' + e.id,
                counts: [st ? n(st, 'startup') : '', inv ? n(inv, 'investor') : ''].filter(Boolean).join(' · ') + ' on stage' };
     });
     return {

@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────
 //  NXTUP investors — the ONE place to edit investor content.
-//  Used by the homepage, investors.html and each investor page
-//  (investor.html?i=<slug>). Events live in startups-data.js.
+//  Used by the homepage, /investors and each investor page
+//  (/investor?i=<slug>). Events live in startups-data.js.
 //
 //  Order = display order; the FIRST 4 are on the homepage.
-//  slug      – page address, e.g. investor.html?i=ivo-ronner
+//  slug      – page address, e.g. /investor?i=ivo-ronner
 //  headline  – short title under the name
 //  about     – paragraphs of background
 //  session   – what they shared on the NXTUP stage
@@ -96,7 +96,7 @@ window.nxtupInvestors = function () {
     const tone = tones[(i + 1) % tones.length];
     return {
       ...p,
-      href: 'investor.html?i=' + p.slug,
+      href: '/investor?i=' + p.slug,
       ev,
       evLabel: ev.title ? (ev.title + ' · ' + (ev.venue || '').split(',')[0]).toUpperCase() : '',
       about: (p.about || []).filter(x => x && String(x).trim()),

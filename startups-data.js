@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────
 //  NXTUP startups — the ONE place to edit startup content.
-//  Used by the homepage, startups.html and each startup page
-//  (startup.html?s=<slug>).
+//  Used by the homepage, /startups and each startup page
+//  (/startup?s=<slug>).
 //
 //  EVENTS: one entry per NXTUP night. Startups and investors
 //  (investors-data.js) point to one by id.
 //
 //  STARTUPS (order = display order; the FIRST 4 are on the homepage):
-//  slug      – page address, e.g. startup.html?s=clino
+//  slug      – page address, e.g. /startup?s=clino
 //  name      – startup name
 //  line      – one-sentence summary (cards + page headline)
 //  about     – paragraphs about the startup. [] hides the section.
@@ -216,7 +216,7 @@ window.nxtupStartups = function (failed, onFail) {
     const hasLogo = !!s.logo && !failed[s.slug];
     return {
       ...s,
-      href: 'startup.html?s=' + s.slug,
+      href: '/startup?s=' + s.slug,
       ev,
       evLabel: ev.title ? (ev.title + ' · ' + (ev.venue || '').split(',')[0]).toUpperCase() : '',
       byline: names.length > 1 ? names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1] : (names[0] || ''),
