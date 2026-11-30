@@ -317,6 +317,9 @@
     @keyframes nxMenuIn { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
     @keyframes nxMenuItem { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .nx-mobile-menu, .nx-mobile-menu a { animation: none; } }
+    /* While the mobile menu is open, the page behind it can't scroll */
+    html:has(.nx-mobile-menu), html:has(.nx-mobile-menu) body { overflow: hidden; overscroll-behavior: none; }
+    .nx-mobile-menu { max-height: calc(100svh - 72px); overflow-y: auto; overscroll-behavior: contain; }
   }
   @media (max-width: 900px) {
     /* What-we-do page: service blocks stack, image first */
