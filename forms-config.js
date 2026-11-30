@@ -10,7 +10,7 @@
 //                  (This key is meant to be public — it's safe here.)
 // ─────────────────────────────────────────────────────────────
 window.NXTUP_FORMS = {
-  kitFormId: '10262749',
+  kitFormId: '10263282',
   web3formsKey: '15716db7-5491-44f6-bbfd-5f14a11a941a',
 };
 
