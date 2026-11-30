@@ -14,6 +14,7 @@ window.NXTUP_GALLERY = {
   videos: [
     // kicker: small label · title: shown under the video · startup: slug of a
     // startup page to link to (''  for none). Shown as a gallery, two per row.
+    { url: 'https://www.youtube.com/watch?v=zaXHIxKXTLQ', kicker: 'NXTUP NIGHTS', title: 'Feel the NXTUP energy', startup: '' },
     { url: 'https://www.youtube.com/watch?v=l_Gd74_5wnY', kicker: 'NXTUP TALKS', title: 'Dr. Rebekka Hofmann, myHLTH', startup: 'myhlth' },
     { url: 'https://www.youtube.com/watch?v=5ZIuvGX5fC0', kicker: 'NXTUP TALKS', title: 'Viktor Redecker, Papiria', startup: 'papiria' },
     { url: 'https://www.youtube.com/watch?v=UMFO_o7tCmc', kicker: 'FOUNDER STORY', title: 'Building AI products from scratch, with Luigi Russo', startup: '' },
