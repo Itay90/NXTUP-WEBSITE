@@ -407,7 +407,7 @@
         <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
         <a class="nx-navlink" href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">INVESTORS</a>
         <a class="nx-navlink" href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
-        <a class="nx-nav-cta" href="index.html#event" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">REGISTER</a>
+        <a class="nx-nav-cta" href="contact.html" aria-current="page" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">CONTACT</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
       </nav>
     </div>
@@ -462,7 +462,7 @@
             <label class="nx-check"><input type="checkbox" name="newsletter" sc-camel-default-checked="{{ true }}"><span>Keep me in the loop — send me news about upcoming NXTUP events.</span></label>
             <input class="nx-hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
-              <div role="alert" style="background: rgba(255,120,100,0.12); border: 1px solid rgba(255,120,100,0.5); color: #FFB4A6; border-radius: 14px; padding: 14px 18px; font-size: 16px; line-height: 1.4;">Something went wrong and your message wasn’t sent. Please try again in a moment.</div>
+              <div role="alert" style="background: rgba(255,120,100,0.12); border: 1px solid rgba(255,120,100,0.5); color: #FFB4A6; border-radius: 14px; padding: 14px 18px; font-size: 16px; line-height: 1.4;">Something went wrong and your message wasn’t sent. Please try again in a moment, or email us at <a href="mailto:info@nxtupnetwork.com" style="color: #F5F0E8; text-decoration: underline;">info@nxtupnetwork.com</a>.</div>
             </sc-if>
             <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
               <button class="nx-send" type="submit" disabled="{{ sending }}" style="display: inline-flex; align-items: center; gap: 12px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 17px; color: #0A0B0C; background: #9BE8B4; border: none; padding: 18px 30px; border-radius: 999px; cursor: pointer;" style-hover="background: #F5F0E8;">{{ sendLabel }} <span style="font-family: 'JetBrains Mono', monospace;">→</span></button>
@@ -482,6 +482,14 @@
           </div>
         </sc-if>
       </div>
+    </div>
+  </section>
+
+  <section id="email" data-screen-label="Email" style="background: #9BE8B4; color: #0A0B0C;">
+    <div style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 22px;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em;">PREFER EMAIL?</span>
+      <h2 style="margin: 0; font-weight: 900; font-size: clamp(40px, 6vw, 84px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">Write to us <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em;">directly.</span></h2>
+      <a class="nx-mail" href="mailto:info@nxtupnetwork.com" style="align-self: flex-start; max-width: 100%; display: inline-flex; align-items: center; gap: 14px; font-weight: 900; font-size: clamp(20px, 3.4vw, 40px); letter-spacing: -0.03em; color: #9BE8B4; background: #0A0B0C; padding: clamp(16px, 2vw, 22px) clamp(22px, 3vw, 34px); border-radius: 999px; overflow-wrap: anywhere;" style-hover="background: #2A2C2F;">info@nxtupnetwork.com <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.7em;">↗</span></a>
     </div>
   </section>
 
@@ -508,6 +516,11 @@
             <a href="#" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Instagram</a>
             <a href="#" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">LinkedIn</a>
             <a href="#" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">YouTube</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">CONTACT</span>
+            <a href="mailto:info@nxtupnetwork.com" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">info@nxtupnetwork.com</a>
+            <a href="contact.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact form</a>
           </div>
         </div>
       </div>
