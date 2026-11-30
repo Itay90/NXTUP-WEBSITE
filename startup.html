@@ -288,7 +288,7 @@
   .nx-founders::-webkit-scrollbar { display: none; }
   section[id] { scroll-margin-top: 72px; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     /* Header: one compact row + dropdown menu */
     .nx-header-row { flex-wrap: nowrap !important; padding: 12px 20px !important; gap: 12px !important; }
     .nx-logo-word { font-size: 24px !important; }
@@ -299,7 +299,8 @@
     .nx-mobile-menu { display: flex; flex-direction: column; padding: 4px 20px 20px; border-top: 1px solid rgba(245,240,232,0.1); }
     .nx-mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid rgba(245,240,232,0.1); color: #F5F0E8; font-weight: 900; font-size: 30px; letter-spacing: -0.04em; text-transform: uppercase; line-height: 1; }
     .nx-mobile-menu a span { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #9BE8B4; }
-
+  }
+  @media (max-width: 900px) {
     /* What-we-do page: service blocks stack, image first */
     .nx-svc { grid-template-columns: 1fr !important; }
     .nx-svc-media { min-height: 380px !important; }
@@ -400,6 +401,7 @@
         <a class="nx-navlink" href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
         <a class="nx-navlink" href="index.html#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">NEXT EVENT</a>
         <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
+        <a class="nx-navlink" href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">INVESTORS</a>
         <a class="nx-navlink" href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
         <a class="nx-nav-cta" href="index.html#event" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">REGISTER</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
@@ -412,6 +414,7 @@
         <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
         <a href="index.html#event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
         <a href="startups.html" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
+        <a href="investors.html" sc-camel-on-click="{{ closeMenu }}">Investors <span>→</span></a>
         <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
         <a href="index.html#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
       </nav>
@@ -517,6 +520,7 @@
             <a href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
             <a href="index.html#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
             <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
+            <a href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Investors</a>
             <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">

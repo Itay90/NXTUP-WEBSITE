@@ -3,7 +3,8 @@
 //  Used by the homepage, startups.html and each startup page
 //  (startup.html?s=<slug>).
 //
-//  EVENTS: one entry per NXTUP night. Startups point to one by id.
+//  EVENTS: one entry per NXTUP night. Startups and investors
+//  (investors-data.js) point to one by id.
 //
 //  STARTUPS (order = display order; the FIRST 4 are on the homepage):
 //  slug      – page address, e.g. startup.html?s=clino
@@ -21,9 +22,9 @@
 //              (square app icons that should fill the tile)
 // ─────────────────────────────────────────────────────────────
 window.NXTUP_EVENTS = [
-  { id: 'nxtup-3', title: 'NXTUP #3', venue: 'Flux Bar, Zurich', url: 'https://luma.com/e3rb2o7l' },
-  { id: 'nxtup-2', title: 'NXTUP #2', venue: 'Flux Bar, Zurich', url: 'https://luma.com/infyv4cj' },
-  { id: 'nxtup-1', title: 'NXTUP #1', venue: 'The Spot Bar, Zurich', url: 'https://luma.com/y89e8tc1' }
+  { id: 'nxtup-3', title: 'NXTUP #3', date: 'Tue 24 Nov 2026', venue: 'Flux Bar, Zurich', url: 'https://luma.com/e3rb2o7l' },
+  { id: 'nxtup-2', title: 'NXTUP #2', date: 'Tue 27 Oct 2026', venue: 'Flux Bar, Zurich', url: 'https://luma.com/infyv4cj' },
+  { id: 'nxtup-1', title: 'NXTUP #1', date: 'Tue 29 Sep 2026', venue: 'The Spot Bar, Zurich', url: 'https://luma.com/y89e8tc1' }
 ];
 
 window.NXTUP_STARTUPS = [
@@ -112,6 +113,19 @@ window.NXTUP_STARTUPS = [
     event: 'nxtup-2',
     website: 'https://beyond-bot.ai',
     logo: 'https://beyond-bot.ai/logo-schwarz.svg', logoBg: '#FFFFFF', logoFit: 'contain'
+  },
+  {
+    slug: 'gaya-earth',
+    name: 'GAYA Earth',
+    line: 'Functional drinks for steady energy, without the coffee crash.',
+    about: [
+      'Coffee crashes and jitters slowing you down? Mark Essam Zahran and his team created GAYA, premium functional drinks and coffee alternatives that blend functional mushrooms and organic cacao for steady energy, sharper focus and better sleep.',
+      'Natural theobromine from cacao gives calm, sustained energy without caffeine. GAYA is an ETH Zurich start-up, its products are made in Switzerland with organic ingredients you can trace: ancient wisdom with Swiss precision.'
+    ],
+    founders: [{ name: 'Mark Essam Zahran', role: 'Founder & CEO' }],
+    event: 'nxtup-2',
+    website: 'https://gaya.earth/',
+    logo: 'https://gaya.earth/cdn/shop/files/gaya-white.svg?v=1781101765', logoBg: '#921700', logoFit: 'contain'
   },
   {
     slug: 'herencia',

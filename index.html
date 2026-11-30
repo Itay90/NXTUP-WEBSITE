@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="startups-data.js"></script>
+<script src="investors-data.js"></script>
 <script src="gallery-data.js"></script>
 <script src="assets/js/dc-runtime.js"></script>
 </head>
@@ -340,7 +341,7 @@
     .nx-mq-track, .nx-mq-star { animation: none; }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     /* Header: one compact row + dropdown menu */
     .nx-header-row { flex-wrap: nowrap !important; padding: 12px 20px !important; gap: 12px !important; }
     .nx-logo-word { font-size: 24px !important; }
@@ -351,7 +352,8 @@
     .nx-mobile-menu { display: flex; flex-direction: column; padding: 4px 20px 20px; border-top: 1px solid rgba(245,240,232,0.1); }
     .nx-mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid rgba(245,240,232,0.1); color: #F5F0E8; font-weight: 900; font-size: 30px; letter-spacing: -0.04em; text-transform: uppercase; line-height: 1; }
     .nx-mobile-menu a span { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #9BE8B4; }
-
+  }
+  @media (max-width: 900px) {
     /* What-we-do page: service blocks stack, image first */
     .nx-svc { grid-template-columns: 1fr !important; }
     .nx-about { grid-template-columns: 1fr !important; }
@@ -450,6 +452,7 @@
         <a class="nx-navlink" href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">WHAT WE DO</a>
         <a class="nx-navlink" href="#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">NEXT EVENT</a>
         <a class="nx-navlink" href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
+        <a class="nx-navlink" href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">INVESTORS</a>
         <a class="nx-navlink" href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
         <a class="nx-nav-cta" href="#event" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">REGISTER</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
@@ -462,6 +465,7 @@
         <a href="what-we-do.html" sc-camel-on-click="{{ closeMenu }}">What we do <span>→</span></a>
         <a href="#event" sc-camel-on-click="{{ closeMenu }}">Next event <span>→</span></a>
         <a href="startups.html" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
+        <a href="investors.html" sc-camel-on-click="{{ closeMenu }}">Investors <span>→</span></a>
         <a href="gallery.html" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
         <a href="#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
       </nav>
@@ -592,6 +596,44 @@
     </div>
   </section>
 
+  <section id="investors" data-screen-label="Investors" style="border-top: 1px solid rgba(245,240,232,0.1);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: clamp(72px, 10vw, 128px) clamp(20px, 4vw, 48px);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vw, 56px);">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; color: #9BE8B4;">THE INVESTORS</span>
+          <h2 style="margin: 0; font-weight: 900; font-size: clamp(44px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.05em; text-transform: uppercase;">The other side <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">of the table.</span></h2>
+        </div>
+        <p style="margin: 0; max-width: 420px; font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1.25; color: rgba(245,240,232,0.8); text-wrap: pretty;">Investors who shared on our stage what they look for, and how they decide.</p>
+      </div>
+      <span class="nx-swipe-hint" style="display: none; margin: -16px 0 18px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; color: rgba(245,240,232,0.55);">SWIPE →</span>
+      <div class="nx-founders" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px;">
+        <sc-for list="{{ investors }}" as="p">
+          <a href="{{ p.href }}" style="display: flex; flex-direction: column; color: #F5F0E8; background: #141618; border: 1px solid rgba(245,240,232,0.12); border-radius: 24px; overflow: hidden;" style-hover="border-color: #9BE8B4; color: #F5F0E8;">
+            <div class="nx-founder-img nx-fc-img" style="position: relative; aspect-ratio: 4 / 4.4; background: #1E2022; overflow: hidden;">
+              <sc-if value="{{ p.hasPhoto }}">
+                <img src="{{ p.photo }}" alt="{{ p.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ p.pos }}; display: block; filter: grayscale(1) contrast(1.05);">
+              </sc-if>
+              <sc-if value="{{ p.noPhoto }}">
+                <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ p.tileBg }}; color: {{ p.tileFg }}; background-image: linear-gradient(rgba(10,11,12,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(10,11,12,0.08) 1px, transparent 1px); background-size: 40px 40px; display: flex; align-items: flex-end; padding: 6% 8%;">
+                  <span style="font-weight: 900; font-size: clamp(120px, 12vw, 190px); line-height: 0.78; letter-spacing: -0.07em;">{{ p.initials }}</span>
+                </div>
+              </sc-if>
+            </div>
+            <div class="nx-fc-body" style="padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+              <span class="nx-fc-role" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; color: #9BE8B4;">{{ p.evLabel }}</span>
+              <span class="nx-founder-name nx-fc-name" style="font-weight: 900; font-size: 28px; line-height: 0.95; letter-spacing: -0.04em; text-transform: uppercase; overflow-wrap: anywhere;">{{ p.name }}</span>
+              <span class="nx-fc-line" style="font-family: 'Instrument Serif', serif; font-size: 19px; line-height: 1.25; color: rgba(245,240,232,0.78);">{{ p.headline }}</span>
+              <span class="nx-fc-more" style="margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.14em; color: #F5F0E8;">VIEW INVESTOR <span style="width: 36px; height: 36px; border-radius: 50%; background: #9BE8B4; color: #0A0B0C; display: inline-flex; align-items: center; justify-content: center; font-size: 16px;">→</span></span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+      <div style="margin-top: 28px; display: flex;">
+        <a class="nx-wide-cta" href="investors.html" style="display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; color: #0A0B0C; background: #9BE8B4; padding: 18px 28px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">See all investors <span style="font-family: 'JetBrains Mono', monospace;">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="moments" data-screen-label="Events and content" style="border-top: 1px solid rgba(245,240,232,0.1);">
     <div style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 8vw, 104px) clamp(20px, 4vw, 48px);">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 44px);">
@@ -702,6 +744,7 @@
             <a href="what-we-do.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">What we do</a>
             <a href="#event" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Next event</a>
             <a href="startups.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
+            <a href="investors.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Investors</a>
             <a href="gallery.html" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
@@ -736,6 +779,7 @@ class Component extends DCLogic {
     const startups = allStartups.slice(0, 4); // first 4 in startups-data.js
     return {
       startups,
+      investors: (window.nxtupInvestors ? window.nxtupInvestors() : []).slice(0, 4), // first 4 in investors-data.js
       startupCount: allStartups.length,
       eventCount: (window.NXTUP_EVENTS || []).length,
       videoOn: this.state.videoOn,
