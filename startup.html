@@ -297,8 +297,24 @@
     .nx-nav-cta { padding: 0 16px !important; height: 42px; display: inline-flex !important; align-items: center; font-size: 12px !important; }
     .nx-menu-btn { display: inline-flex; }
     .nx-mobile-menu { display: flex; flex-direction: column; padding: 4px 20px 20px; border-top: 1px solid rgba(245,240,232,0.1); }
-    .nx-mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid rgba(245,240,232,0.1); color: #F5F0E8; font-weight: 900; font-size: 30px; letter-spacing: -0.04em; text-transform: uppercase; line-height: 1; }
-    .nx-mobile-menu a span { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #9BE8B4; }
+    .nx-mobile-menu a { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(245,240,232,0.1); color: #F5F0E8; font-weight: 600; font-size: 21px; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1; }
+    .nx-mobile-menu a span { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #9BE8B4; }
+    /* Mobile menu: drops open, links fade in one after another */
+    .nx-mobile-menu { animation: nxMenuIn .34s cubic-bezier(.2,.7,.2,1) both; }
+    .nx-mobile-menu a { animation: nxMenuItem .42s cubic-bezier(.2,.7,.2,1) both; }
+    .nx-mobile-menu a:nth-child(1) { animation-delay: 75ms; }
+    .nx-mobile-menu a:nth-child(2) { animation-delay: 110ms; }
+    .nx-mobile-menu a:nth-child(3) { animation-delay: 145ms; }
+    .nx-mobile-menu a:nth-child(4) { animation-delay: 180ms; }
+    .nx-mobile-menu a:nth-child(5) { animation-delay: 215ms; }
+    .nx-mobile-menu a:nth-child(6) { animation-delay: 250ms; }
+    .nx-mobile-menu a:nth-child(7) { animation-delay: 285ms; }
+    .nx-mobile-menu a:nth-child(8) { animation-delay: 320ms; }
+    .nx-mobile-menu a:nth-child(9) { animation-delay: 355ms; }
+    .nx-mobile-menu a:nth-child(10) { animation-delay: 390ms; }
+    @keyframes nxMenuIn { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes nxMenuItem { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .nx-mobile-menu, .nx-mobile-menu a { animation: none; } }
   }
   @media (max-width: 900px) {
     /* What-we-do page: service blocks stack, image first */
