@@ -3,8 +3,8 @@
 //
 //  kitFormId     – the number of your Kit form (from its embed code,
 //                  e.g. https://app.kit.com/forms/1234567/subscriptions).
-//                  Newsletter sign-ups and "keep me in the loop" ticks
-//                  from the contact form are added to this form in Kit.
+//                  Newsletter sign-ups (homepage) are added to this form
+//                  in Kit, which emails them a link to confirm.
 //  web3formsKey  – Web3Forms access key. Contact-form messages are sent
 //                  to the email address the key was created for.
 //                  (This key is meant to be public — it's safe here.)
@@ -43,7 +43,6 @@ window.nxtupContact = function (d) {
       Topic: d.topicLabel,
       Company: d.company || '—',
       Message: d.message,
-      Newsletter: d.newsletter ? 'Yes' : 'No',
     }),
   }).then(r => r.json()).then(j => !!(j && j.success), () => false);
 };

@@ -459,7 +459,6 @@
               <label class="nx-field"><span>COMPANY / STARTUP</span><input class="nx-input" name="company" autocomplete="organization" placeholder="Optional"></label>
             </div>
             <label class="nx-field"><span>MESSAGE *</span><textarea class="nx-input" name="message" required="required" rows="6" placeholder="{{ placeholder }}"></textarea></label>
-            <label class="nx-check"><input type="checkbox" name="newsletter" sc-camel-default-checked="{{ true }}"><span>Keep me in the loop — send me news about upcoming NXTUP events.</span></label>
             <input class="nx-hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
               <div role="alert" style="background: rgba(255,120,100,0.12); border: 1px solid rgba(255,120,100,0.5); color: #FFB4A6; border-radius: 14px; padding: 14px 18px; font-size: 16px; line-height: 1.4;">Something went wrong and your message wasn’t sent. Please try again in a moment, or email us at <a href="mailto:info@nxtupnetwork.com" style="color: #F5F0E8; text-decoration: underline;">info@nxtupnetwork.com</a>.</div>
@@ -561,11 +560,10 @@ class Component extends DCLogic {
     const d = {
       name: String(f.get('name') || '').trim(), email: String(f.get('email') || '').trim(),
       company: String(f.get('company') || '').trim(), message: String(f.get('message') || '').trim(),
-      topicLabel: topic.label, newsletter: f.get('newsletter') === 'on',
+      topicLabel: topic.label,
     };
     this.setState({ status: 'sending' });
     const ok = await window.nxtupContact(d);
-    if (ok && d.newsletter) await window.nxtupSubscribe(d.email, d.name.split(' ')[0]);
     this.setState({ status: ok ? 'sent' : 'error', name: d.name.split(' ')[0] });
   }
   renderVals() {
