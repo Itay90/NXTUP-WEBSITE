@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /subscribed
+
+Sitemap: https://www.nxtupnetwork.com/sitemap.xml
