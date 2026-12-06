@@ -38,7 +38,6 @@ window.NXTUP_GALLERY = {
     { src: 'assets/img/nxtup-stage.jpg', thumb: 'assets/gallery/thumbs/nxtup-stage.jpg', w: 800, h: 533, alt: "Founders on the NXTUP stage" },
     { src: 'assets/img/dr-rebekka-hofmann-on-stage.jpg', thumb: 'assets/gallery/thumbs/dr-rebekka-hofmann-on-stage.jpg', w: 800, h: 450, alt: "Dr. Rebekka Hofmann on stage" },
     { src: 'assets/img/founder-talk-at-nxtup.jpg', thumb: 'assets/gallery/thumbs/founder-talk-at-nxtup.jpg', w: 800, h: 533, alt: "A founder talk at NXTUP" },
-    { src: 'assets/img/nxtup-audience.jpg', thumb: 'assets/gallery/thumbs/nxtup-audience.jpg', w: 800, h: 800, alt: "A packed room at an NXTUP event" },
     { src: 'assets/img/guests-networking.jpg', thumb: 'assets/gallery/thumbs/guests-networking.jpg', w: 800, h: 516, alt: "Guests networking outside" }
   ]
 };
