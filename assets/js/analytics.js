@@ -9,7 +9,7 @@
 //  footer lets them change it.
 // ─────────────────────────────────────────────────────────────
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-HJ1KCKXJ6S';
 
   var KEY = 'nxtup-cookie-consent';
   var loaded = false;
