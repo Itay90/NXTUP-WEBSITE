@@ -23,7 +23,7 @@ window.nxtupSubscribe = function (email, firstName) {
   // Kit's public form endpoint (the same one its own embed posts to).
   return fetch('https://app.kit.com/forms/' + encodeURIComponent(id) + '/subscriptions', {
     method: 'POST', mode: 'no-cors', body,
-  }).then(() => true, () => false);
+  }).then(() => { if (window.nxtupTrack) window.nxtupTrack('sign_up', { method: 'newsletter' }); return true; }, () => false);
 };
 
 // Send a contact-form message by email. Resolves true on success.
@@ -44,5 +44,9 @@ window.nxtupContact = function (d) {
       Company: d.company || '—',
       Message: d.message,
     }),
-  }).then(r => r.json()).then(j => !!(j && j.success), () => false);
+  }).then(r => r.json()).then(j => {
+    const ok = !!(j && j.success);
+    if (ok && window.nxtupTrack) window.nxtupTrack('generate_lead', { form: 'contact', topic: d.topicLabel });
+    return ok;
+  }, () => false);
 };
