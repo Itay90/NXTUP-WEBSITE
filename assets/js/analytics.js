@@ -87,6 +87,13 @@
     if (a) window.nxtupCookieSettings(e);
   });
 
+  // No ID yet: hide the footer 'Cookie settings' link and do nothing else.
+  if (!GA_ID) {
+    var hide = document.createElement('style'); hide.textContent = '[data-cookie-wrap]{display:none !important}';
+    document.head.appendChild(hide);
+    return;
+  }
+
   var choice = getChoice();
   if (choice === 'granted') load();
   else if (!choice && GA_ID) {
