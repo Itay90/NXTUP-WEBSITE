@@ -11,7 +11,7 @@
 // ─────────────────────────────────────────────────────────────
 (function () {
   var GA_ID = 'G-HJ1KCKXJ6S';
-  var LINKEDIN_ID = '';
+  var LINKEDIN_ID = '10358874';
   var META_ID = '';
 
   // Bump when the list of services changes, so earlier visitors are asked again.
@@ -88,9 +88,12 @@
     if (LINKEDIN_ID) names.push('LinkedIn');
     if (META_ID) names.push('Meta');
     var list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-    var ads = LINKEDIN_ID || META_ID;
+    var where = [];
+    if (LINKEDIN_ID) where.push('LinkedIn');
+    if (META_ID) where.push('Instagram', 'Facebook');
+    var whereList = where.length > 1 ? where.slice(0, -1).join(', ') + ' and ' + where[where.length - 1] : where[0];
     return 'We use cookies from ' + list + ' to understand how people find and use our site' +
-      (ads ? ', and to show relevant NXTUP updates on LinkedIn, Instagram and Facebook' : '') +
+      (where.length ? ', and to show relevant NXTUP updates on ' + whereList : '') +
       '. Nothing is tracked unless you accept.';
   }
 
