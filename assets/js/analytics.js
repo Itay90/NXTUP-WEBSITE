@@ -85,7 +85,7 @@
   function bannerText() {
     return 'We use cookies to learn what works on our site' +
       (LINKEDIN_ID || META_ID ? ' and to share relevant NXTUP updates with you' : '') +
-      '. Nothing is tracked unless you accept.';
+      '.';
   }
 
   var CSS =
