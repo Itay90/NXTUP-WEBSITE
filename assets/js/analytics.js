@@ -83,17 +83,8 @@
   };
 
   function bannerText() {
-    var names = [];
-    if (GA_ID) names.push('Google Analytics');
-    if (LINKEDIN_ID) names.push('LinkedIn');
-    if (META_ID) names.push('Meta');
-    var list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-    var where = [];
-    if (LINKEDIN_ID) where.push('LinkedIn');
-    if (META_ID) where.push('Instagram', 'Facebook');
-    var whereList = where.length > 1 ? where.slice(0, -1).join(', ') + ' and ' + where[where.length - 1] : where[0];
-    return 'We use cookies from ' + list + ' to understand how people find and use our site' +
-      (where.length ? ', and to show relevant NXTUP updates on ' + whereList : '') +
+    return 'We use cookies to improve your experience' +
+      (LINKEDIN_ID || META_ID ? ' and show you relevant NXTUP updates' : '') +
       '. Nothing is tracked unless you accept.';
   }
 
