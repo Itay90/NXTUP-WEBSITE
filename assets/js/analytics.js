@@ -124,6 +124,14 @@
 
   window.nxtupCookieSettings = function (e) { if (e && e.preventDefault) e.preventDefault(); showBanner(); };
 
+  // Ticket buttons (links to Luma): count the click as a ticket intent.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="luma.com"], a[href*="lu.ma"]');
+    if (!a) return;
+    if (on.ga) gtag('event', 'ticket_click', { link_url: a.href, page: location.pathname });
+    if (on.meta && window.fbq) window.fbq('track', 'InitiateCheckout');
+  });
+
   // "Cookie settings" links in the footer
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cookie-settings]');
