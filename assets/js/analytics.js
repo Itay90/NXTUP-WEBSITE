@@ -12,7 +12,7 @@
 (function () {
   var GA_ID = 'G-HJ1KCKXJ6S';
   var LINKEDIN_ID = '10358874';
-  var META_ID = '';
+  var META_ID = '1191130746625024';
 
   // Bump when the list of services changes, so earlier visitors are asked again.
   var SERVICES = [GA_ID && 'ga', LINKEDIN_ID && 'li', META_ID && 'meta'].filter(Boolean).join('+');
