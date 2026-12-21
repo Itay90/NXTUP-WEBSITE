@@ -83,8 +83,8 @@
   };
 
   function bannerText() {
-    return 'We use cookies to improve your experience' +
-      (LINKEDIN_ID || META_ID ? ' and show you relevant NXTUP updates' : '') +
+    return 'We use cookies to learn what works on our site' +
+      (LINKEDIN_ID || META_ID ? ' and to share relevant NXTUP updates with you' : '') +
       '. Nothing is tracked unless you accept.';
   }
 
@@ -110,7 +110,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie preferences');
     box.innerHTML =
-      '<b>COOKIES</b><p></p>' +
+      '<b>HELP US GET BETTER</b><p></p>' +
       '<div class="nx-cc-row"><button type="button" class="ok">Accept</button><button type="button" class="no">Decline</button></div>';
     box.querySelector('p').textContent = bannerText();
     box.querySelector('.ok').onclick = function () { setChoice('granted:' + SERVICES); box.remove(); loadAll(); };
