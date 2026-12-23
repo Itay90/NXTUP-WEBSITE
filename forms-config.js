@@ -23,7 +23,29 @@ window.nxtupSubscribe = function (email, firstName) {
   // Kit's public form endpoint (the same one its own embed posts to).
   return fetch('https://app.kit.com/forms/' + encodeURIComponent(id) + '/subscriptions', {
     method: 'POST', mode: 'no-cors', body,
-  }).then(() => { if (window.nxtupTrack) window.nxtupTrack('sign_up', { method: 'newsletter' }); return true; }, () => false);
+  }).then(() => {
+    if (window.nxtupTrack) window.nxtupTrack('sign_up', { method: 'newsletter' });
+    window.nxtupNotifySignup(email);
+    return true;
+  }, () => false);
+};
+
+// Email the team about every newsletter sign-up (same inbox as the contact form).
+window.nxtupNotifySignup = function (email) {
+  const key = String(window.NXTUP_FORMS.web3formsKey || '').trim();
+  if (!key) return;
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      access_key: key,
+      subject: 'New NXTUP newsletter sign-up — ' + email,
+      from_name: 'NXTUP website',
+      Email: email,
+      Page: location.pathname === '/' ? 'Homepage' : location.pathname,
+      Status: 'Signed up on the website. Kit sends them a confirmation email; they appear as Confirmed once they click it.',
+    }),
+  }).catch(() => {});
 };
 
 // Send a contact-form message by email. Resolves true on success.
