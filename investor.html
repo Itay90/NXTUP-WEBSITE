@@ -308,7 +308,7 @@
   .nx-founders::-webkit-scrollbar { display: none; }
   section[id] { scroll-margin-top: 72px; }
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1160px) {
     /* Header: one compact row + dropdown menu */
     .nx-header-row { flex-wrap: nowrap !important; padding: 12px 20px !important; gap: 12px !important; }
     .nx-logo-word { font-size: 24px !important; }
@@ -442,6 +442,7 @@
         <a class="nx-navlink" href="/startups" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">STARTUPS</a>
         <a class="nx-navlink" href="/investors" aria-current="page" style="color: #9BE8B4;">INVESTORS</a>
         <a class="nx-navlink" href="/gallery" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">CONTENT</a>
+        <a class="nx-navlink" href="/journal" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">JOURNAL</a>
         <a class="nx-nav-cta" href="/contact" sc-camel-on-click="{{ closeMenu }}" style="color: #0A0B0C; background: #9BE8B4; padding: 12px 18px; border-radius: 999px;" style-hover="background: #F5F0E8; color: #0A0B0C;">CONTACT</a>
         <button type="button" class="nx-menu-btn" aria-label="Menu" aria-expanded="{{ menuOpen }}" sc-camel-on-click="{{ toggleMenu }}"><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">CLOSE</sc-if><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">MENU</sc-if></button>
       </nav>
@@ -455,6 +456,7 @@
         <a href="/startups" sc-camel-on-click="{{ closeMenu }}">Startups <span>→</span></a>
         <a href="/investors" sc-camel-on-click="{{ closeMenu }}">Investors <span>→</span></a>
         <a href="/gallery" sc-camel-on-click="{{ closeMenu }}">Content <span>→</span></a>
+        <a href="/journal" sc-camel-on-click="{{ closeMenu }}">Journal <span>→</span></a>
         <a href="/#newsletter" sc-camel-on-click="{{ closeMenu }}">Newsletter <span>→</span></a>
         <a href="/contact" sc-camel-on-click="{{ closeMenu }}">Contact <span>→</span></a>
       </nav>
@@ -600,6 +602,7 @@
             <a href="/startups" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Startups</a>
             <a href="/investors" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Investors</a>
             <a href="/gallery" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Content</a>
+            <a href="/journal" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Journal</a>
             <a href="/contact" style="color: #F5F0E8;" style-hover="color: #9BE8B4;">Contact</a>
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 700;">
