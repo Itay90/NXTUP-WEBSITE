@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.nxtupnetwork.com/assets/img/nxtup-stage.jpg">
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="NXTUP Startup Showdown on stage at a networking event in Zurich">
+<meta property="og:image:alt" content="Startup event in Zurich: NXTUP Startup Showdown on stage">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -22,8 +22,9 @@
 <meta name="theme-color" content="#0A0B0C">
 <meta name="keywords" content="Startups in Switzerland, Networking Events in Switzerland, Networking Events in Zurich, Startup Events in Zurich, Startup Investors Switzerland">
 <meta property="article:published_time" content="2026-12-30">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How We Create Meaningful Networking Events in Zurich", "alternativeHeadline": "Behind the Scenes: How We Create Networking Events in Zurich That People Actually Want to Attend", "description": "Discover how we bring founders, entrepreneurs, and investors together through engaging startup and networking events in Zurich and across Switzerland.", "image": ["https://www.nxtupnetwork.com/assets/img/nxtup-stage.jpg"], "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": [{"@type": "Person", "name": "Ervin Sivic"}, {"@type": "Person", "name": "Itay Ben Zrihem"}], "publisher": {"@type": "Organization", "name": "NXTUP Network", "url": "https://www.nxtupnetwork.com", "logo": {"@type": "ImageObject", "url": "https://www.nxtupnetwork.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://www.nxtupnetwork.com/journal/how-we-create-networking-events-zurich", "keywords": "Startups in Switzerland, Networking Events in Switzerland, Networking Events in Zurich, Startup Events in Zurich, Startup Investors Switzerland", "video": {"@type": "VideoObject", "name": "Who we are — NXTUP Network", "description": "The story behind NXTUP, a networking and startup event series in Zurich.", "thumbnailUrl": "https://i.ytimg.com/vi/29DE5xOELEU/maxresdefault.jpg", "embedUrl": "https://www.youtube.com/embed/29DE5xOELEU", "uploadDate": "2026-11-01"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How We Create Meaningful Networking Events in Zurich", "alternativeHeadline": "Behind the Scenes: How We Create Networking Events in Zurich That People Actually Want to Attend", "description": "Discover how we bring founders, entrepreneurs, and investors together through engaging startup and networking events in Zurich and across Switzerland.", "image": ["https://www.nxtupnetwork.com/assets/img/nxtup-stage.jpg"], "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": [{"@type": "Person", "name": "Ervin Sivic"}, {"@type": "Person", "name": "Itay Ben Zrihem"}], "publisher": {"@type": "Organization", "name": "NXTUP Network", "url": "https://www.nxtupnetwork.com", "logo": {"@type": "ImageObject", "url": "https://www.nxtupnetwork.com/assets/icons/icon-512.png"}}, "mainEntityOfPage": "https://www.nxtupnetwork.com/journal/how-we-create-networking-events-zurich", "keywords": "Startups in Switzerland, Networking Events in Switzerland, Networking Events in Zurich, Startup Events in Zurich, Startup Investors Switzerland", "video": {"@type": "VideoObject", "name": "Who we are — NXTUP Network", "description": "Who we are: the story behind NXTUP, in two minutes.", "thumbnailUrl": "https://i.ytimg.com/vi/29DE5xOELEU/maxresdefault.jpg", "embedUrl": "https://www.youtube.com/embed/29DE5xOELEU"}}</script>
 <script src="assets/js/dc-runtime.js"></script>
+<script src="journal-data.js"></script>
 <script src="assets/js/reveal.js"></script>
 <script src="assets/js/analytics.js"></script>
 </head>
@@ -428,6 +429,10 @@
   .nx-fig figcaption { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; line-height: 1.5; color: rgba(10,11,12,0.6); }
   @media (max-width: 720px) { .nx-fig { margin: 34px 0; } .nx-art h2 { margin-top: 48px; } }
 
+  .nx-more { display: flex; flex-direction: column; gap: 14px; background: #141618; border: 1px solid rgba(245,240,232,0.1); border-radius: 24px; overflow: hidden; color: #F5F0E8; transition: border-color .2s, transform .2s; }
+  .nx-more:hover { border-color: rgba(155,232,180,0.5); transform: translateY(-2px); }
+  .nx-more:hover .nx-more-title { color: #9BE8B4; }
+
 </style>
 </helmet>
 
@@ -584,6 +589,29 @@
   </section>
   </article>
 
+  <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}">
+  <section id="more" data-screen-label="More from the Journal" style="border-bottom: 1px solid rgba(245,240,232,0.1);">
+    <div style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 48px) 0; display: flex; flex-direction: column; gap: clamp(24px, 3vw, 36px);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
+        <h2 style="margin: 0; font-weight: 900; font-size: clamp(36px, 5vw, 68px); line-height: 0.92; letter-spacing: -0.05em; text-transform: uppercase;">More from the <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; color: #9BE8B4;">Journal.</span></h2>
+        <a href="/journal" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.14em; color: #9BE8B4;" style-hover="color: #F5F0E8;">ALL ARTICLES →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px;">
+        <sc-for list="{{ more }}" as="m">
+          <a class="nx-more" href="{{ m.href }}">
+            <div style="aspect-ratio: 16 / 9; background: #1E2022;"><img src="{{ m.cover }}" alt="{{ m.title }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ m.pos }}; display: block;"></div>
+            <div style="display: flex; flex-direction: column; gap: 12px; padding: 4px clamp(22px, 2.4vw, 30px) clamp(22px, 2.4vw, 30px);">
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #9BE8B4;">{{ m.kicker }}</span>
+              <span class="nx-more-title" style="font-weight: 900; font-size: clamp(22px, 2vw, 28px); line-height: 1.02; letter-spacing: -0.035em; transition: color .2s;">{{ m.title }}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; color: rgba(245,240,232,0.6);">{{ m.metaUpper }}</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
   <section id="join" data-screen-label="Join" style="border-bottom: 1px solid rgba(245,240,232,0.1);">
     <div style="max-width: 1360px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 32px 56px; align-items: end;">
       <div style="display: flex; flex-direction: column; gap: 18px;">
@@ -651,7 +679,10 @@ class Component extends DCLogic {
     setTimeout(go, 500);
   }
   renderVals() {
+    const more = window.nxtupJournal().filter(a => a.slug !== 'how-we-create-networking-events-zurich').slice(0, 3);
     return {
+      more,
+      hasMore: more.length > 0,
       videoOn: this.state.videoOn,
       videoOff: !this.state.videoOn,
       playVideo: () => this.setState({ videoOn: true }),

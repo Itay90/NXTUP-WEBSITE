@@ -14,6 +14,17 @@
 // ─────────────────────────────────────────────────────────────
 window.NXTUP_JOURNAL = [
   {
+    slug: 'why-attend-networking-events-zurich-switzerland',
+    title: 'Why Networking Events in Zurich and Switzerland Matter More Than Ever',
+    kicker: 'COMMUNITY',
+    date: '2026-12-30',
+    dateLabel: '30 December 2026',
+    readTime: '5 min read',
+    excerpt: 'Being a builder is great. But building alone? Not so much. Why founders, freelancers and anyone building something should get out of their bubble and into the room.',
+    cover: 'assets/img/guests-networking.jpg',
+    pos: '50% 45%',
+  },
+  {
     slug: 'how-we-create-networking-events-zurich',
     title: 'Behind the Scenes: How We Create Networking Events in Zurich That People Actually Want to Attend',
     kicker: 'BEHIND THE SCENES',
